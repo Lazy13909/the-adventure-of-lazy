@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NoteData" format=3 uid="uid://dmwkoxvtclulh"]
+
+[ext_resource type="Script" uid="uid://dsyitsvhoj4os" path="res://interactables/note/note_data.gd" id="1_e1tq7"]
+
+[resource]
+script = ExtResource("1_e1tq7")
+id = &"1"
+title = "note"
+text = "What's up"
+metadata/_custom_type_script = "uid://dsyitsvhoj4os"

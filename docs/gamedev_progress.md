@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 24.11.2026
+Updated: 29.11.2026
  
 ## Setup
  
@@ -17,7 +17,7 @@ Updated: 24.11.2026
 |---|---|---|
 | M0 | Foundation | done |
 | M1 | Player systems | done (20.11.2026) |
-| M2 | Interaction, notes, journal | in progress (M2.1 done 24.11.2026) |
+| M2 | Interaction, notes, journal | in progress (M2.1-M2.3 done 29.11.2026) |
 | M3 | Food and radial menu | todo |
 | M4 | Doors, keys, torches | todo |
 | M5 | Entry Hall and Kitchen | todo |
@@ -29,7 +29,7 @@ Updated: 24.11.2026
  
 ## Current milestone
  
-M2: Interaction, notes, journal. M2.1 is done. Next is M2.2.
+M2: Interaction, notes, journal. M2.1, M2.2, M2.3 are done. Next is M2.4.
  
 ## Done
  
@@ -45,64 +45,67 @@ M2: Interaction, notes, journal. M2.1 is done. Next is M2.2.
   no regen while running or jumping, 1 s delay after landing.
 - M1.3 refactor (15.11.2026): helpers in PlayerController, states use them,
   tabs everywhere, folders renamed.
-- M1.2 crouch camera (17.11.2026, tested, no errors):
-  - PlayerController has signal crouch_changed(crouching) and a setter on
-    is_crouching (emit only on change).
-  - camera_controller.gd listens to the signal. On crouch, a Tween (0.3 s,
-    SINE, EASE_OUT) moves position:y of the pivot from the standing height
-    (saved in _ready, now 1.65) to crouch_pivot_height (0.5).
-  - max_limit_x goes from 20 to crouch_max_limit_x (25) while crouching.
-    Standing up with the camera too low turns it back inside the limit.
-  - Exports (group Crouch): player, crouch_pivot_height, crouch_max_limit_x,
-    crouch_transition_time. The player field is set in player.tscn.
-  - SpringArm3D: sphere radius 0.1, spring length 1.0.
-  - Test bed in the greybox scene: camera can see under it.
-- M1.4 stamina delay after running (20.11.2026, tested, no errors):
-  - New export regen_delay_after_run = 1.0 (group Stamina).
-  - In update_stamina(), while the state is PlayerRunningState, the code sets
-    _regen_delay_left = regen_delay_after_run every frame, then returns.
-    When running stops, the timer counts down from 1.0, then regen starts.
+- M1.2 crouch camera (17.11.2026): signal crouch_changed, Tween moves the
+  pivot from 1.65 to 0.5, max_limit_x 20 -> 25 while crouching.
+  SpringArm3D: sphere radius 0.1, spring length 1.0.
+- M1.4 stamina delay after running (20.11.2026): regen_delay_after_run = 1.0.
+  While running, _regen_delay_left is reset every frame.
 - M1 is complete.
-- M2.1 interaction detection and prompt (24.11.2026, tested, no errors):
-  - RayCast3D chosen over Area3D (it follows what the player looks at).
-  - Camera tree is now:
+- M2.1 interaction detection and prompt (24.11.2026, tested):
+  - Camera tree:
     CameraController (SpringArm3D, root of camera_controller.tscn)
     └── CameraRig (Node3D)
         └── Camera3D (position X = 0.5, shoulder camera)
-            └── RayCast3D (interaction_detector.gd, Target Position Z = -2.2,
-                tune in playtests)
+            └── RayCast3D (interaction_detector.gd, Target Position Z = -2.2)
                 └── TargetHighlighter (Node, target_highlighter.gd)
-  - CameraRig exists because SpringArm3D moves its DIRECT children and
-    overwrites their position. The shoulder offset must live below the rig.
-  - interaction_detector.gd (player/interaction/): class_name
-    InteractionDetector. Ray ignores the player body with
-    add_exception(owner.player). Only objects in group "interactable"
-    count. Signal target_changed(target: Node3D), emitted only when the
-    target changes. The node adds itself to group "interaction_detector"
-    in _ready().
-  - ui/interaction_prompt/: CanvasLayer with a Label "[E]". It finds the
-    detector by group (after await get_tree().process_frame) and shows or
-    hides the label on target_changed. Instanced in Main.
-  - target_highlighter.gd: on target_changed it sets material_overlay
-    (player/interaction/highlight_material.tres, unshaded, yellow, alpha
-    about 0.25) on every MeshInstance3D inside the target, and clears it
-    when the target changes.
-  - Pressing E does nothing yet. interact() comes in M2.2.
+  - CameraRig exists because SpringArm3D overwrites the position of its
+    DIRECT children.
+  - InteractionDetector: add_exception(owner.player), only group
+    "interactable", signal target_changed(target), adds itself to group
+    "interaction_detector".
+  - ui/interaction_prompt/: CanvasLayer + Label "[E]", finds the detector
+    by group after one frame. In Main.
+  - target_highlighter.gd: material_overlay (highlight_material.tres).
+- M2.2 base interactable (26.11.2026, tested, no errors):
+  - interactables/interactable.gd: class_name Interactable,
+    extends StaticBody3D. add_to_group("interactable") in _ready().
+    signal interacted. interact() emits it and calls _on_interact().
+    Child scripts override _on_interact().
+  - interactables/test_box.tscn (test only).
+  - Detector: _unhandled_input() calls current_target.interact()
+    on action "interact", only if current_target is Interactable.
+- M2.3 note pickup (29.11.2026, tested, no errors):
+  - interactables/note/note_data.gd: class_name NoteData (Resource):
+    id (StringName), title, text (@export_multiline).
+  - Test notes: interactables/note/note_test_1.tres, note_test_2.tres.
+  - autoload/game_state.gd, autoload name GameState (no class_name):
+    signal note_collected(note), var notes: Array[NoteData],
+    add_note() (skips duplicates by id), has_note(id).
+  - interactables/note/note.gd + note.tscn: class_name Note extends
+    Interactable, @export data: NoteData. _on_interact() calls
+    GameState.add_note(data), then queue_free().
+  - Bug fixed: after queue_free() the "[E]" stayed and E gave an error,
+    because current_target still pointed to the freed note.
+    Fix: detector uses _set_target(). It connects to the target's
+    tree_exiting signal (disconnects from the old one), and
+    _on_target_tree_exiting() calls _set_target(null).
 ## In progress
  
-- Nothing. Next is M2.2.
+- Nothing. Next is M2.4.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
 - stop_fear_damage() not used yet (needed in M7 ending and M8 lose condition).
 - Cannot jump while running (must release Shift first). Fine for now.
+- GameState prints "Notes collected" (debug print, remove in M10).
 - Future risk: min_stamina_to_run (25) exists in PlayerController, but the
   Running state only checks stamina <= 0. Check the feel in playtests.
 - Future risk: with the shoulder camera (X = 0.5), the camera can go into
-  a wall on the right side. SpringArm3D only checks space behind the player.
-  Check in M5 in the real rooms.
-- Future risk: ray reach gets a bit longer when the spring arm is short
-  (near a wall behind the player). Fine for now.
+  a wall on the right side. Check in M5 in the real rooms.
+- Future risk: ray reach gets a bit longer when the spring arm is short.
+  Fine for now.
+- Future risk (M8): GameState.notes holds NoteData resources. Saving will
+  need to store note ids, not the resources.
 ## Technical decisions
  
 - Slower running at low stamina: rejected. GDD unchanged.
@@ -112,36 +115,29 @@ M2: Interaction, notes, journal. M2.1 is done. Next is M2.2.
 - Fear damage: starts in the Kitchen, none in the Entry Hall, pauses with journal/pages viewer.
 - Health/Stamina: signals + setters (clamp in setter, emit only on change).
   Same pattern for is_crouching.
-- Stamina regen delay: one timer (_regen_delay_left). Jump sets it with
-  start_regen_delay(). Running refills it every frame in update_stamina().
-- Camera: SpringArm3D pivot. Camera goes lower when rotation.x is positive
-  (max_limit_x). Crouch lowers the pivot, not the spring length.
+- Stamina regen delay: one timer (_regen_delay_left).
+- Camera: SpringArm3D pivot. Crouch lowers the pivot, not the spring length.
 - If a room is small, spring length 1.0 may need tuning in M5.
 - HUD in Main scene, listens to player signals.
-- DamageOverlay: CanvasLayer in Main (Layer lower than HUD), ColorRect (Full Rect,
-  Mouse Filter Ignore) with ShaderMaterial. @export player, @export flash_duration (1.2 s).
-  Listens to FearDamage.damage_dealt. remap(2..5 -> 0.5..1.0). If the damage range
-  changes, update remap. flash(intensity), set_permanent_strength(value).
-- Shader: own hash + value_noise + fbm (4 octaves). Uniforms: blotch_color,
-  flash_strength, permanent_strength, noise_scale (3.0).
+- DamageOverlay: CanvasLayer in Main (below HUD), ColorRect with ShaderMaterial.
+  flash(intensity), set_permanent_strength(value). remap(2..5 -> 0.5..1.0).
 - Screamer later (M6): flash(1.0) and set_permanent_strength(...).
 - Plan: greybox first, art in M9. Feature freeze after M8.
 - Bookshelf push (M6) is a scripted push, not physics.
 - Folder rule: put a file next to the thing it belongs to.
-- Jump zones: JumpZone lives in levels/jump_zone/ (not interactables/, because
-  the player does not press E). Counter, not true/false, so overlapping zones work. one in the Entry Hall (tutorial), one in the Kitchen (fallen chair). Obstacles at most 0.5 m high.
-- interactables/ is for objects with E. First files come in M2.2.
-- Interaction code lives in player/interaction/ (detector, highlighter,
-  highlight material). The prompt UI lives in ui/interaction_prompt/.
-- Interaction: detector does not know about the UI or the highlight. They
-  listen to its signal target_changed (one job per part).
-- Interactable objects are found by group "interactable". M2.2: the base
-  interactable scene will have this group already set.
-- Highlight uses material_overlay, so the original material is never changed.
-- Detector stays a node inside camera_controller.tscn (not a separate scene):
-  it is used once. Reason: owner.player works only there.
-- Rename files only in the Godot FileSystem dock. On Windows, rename
-  Name -> name_tmp -> name (case-only rename trick).
+- Jump zones: levels/jump_zone/. Counter, not true/false. One in the Entry Hall,
+  one in the Kitchen (fallen chair). Obstacles at most 0.5 m high.
+- Interaction code: player/interaction/. Prompt UI: ui/interaction_prompt/.
+- Detector does not know the UI or the highlight; they listen to target_changed.
+- Detector stays inside camera_controller.tscn (owner.player works only there).
+- Highlight uses material_overlay, original material never changes.
+- Every interactable extends Interactable (StaticBody3D root, mesh and
+  collision as children). Behavior goes in _on_interact().
+- E input uses _unhandled_input(), so UI (journal, viewer) can block it later.
+- A node reference to an object that can be deleted must handle "gone":
+  use tree_exiting (still valid) or is_instance_valid().
+- Notes: one NoteData .tres per note. Collected notes live in GameState (autoload).
+- Rename files only in the Godot FileSystem dock (Windows: Name -> name_tmp -> name).
 - Puzzle healing +10 Health: confirmed.
 - Cutscene limit: 15 s; the ending may use up to 20 s.
 - Note #4 ends: "The door is the only way out. Don't wait. If you stay still, it never leaves you."
@@ -151,28 +147,34 @@ M2: Interaction, notes, journal. M2.1 is done. Next is M2.2.
 1. Main menu / pause menu: decide in M8.
 2. After the final door: does the Screamer still follow the player? (sequel hook)
 3. Which puzzles give +10 Health? Decide in M5.
-4. Confirm the changes above are pasted into the GDD. (The 1 s delay after running is already in GDD 3.3.)
-5. roadmap.md M7.2 says "note #3 under the bed". GDD says Note #3 is in the Living Room, Key #3 is under the mattress, Note #4 appears on the door after the candle is lit. Fix M7.2 before M7.
+4. Confirm the changes above are pasted into the GDD.
+5. roadmap.md M7.2 says "note #3 under the bed". GDD says Note #3 is in the
+   Living Room, Key #3 under the mattress, Note #4 on the door after the
+   candle is lit. Fix M7.2 before M7.
 ## Concepts learned / need practice
  
 - Learned: shader basics, hash/value_noise/fbm (idea level), mix/lerp, smoothstep,
   clamp, signals, @onready, $Node, Tween, remap, material vs shader,
   Area3D body_entered/body_exited, counter vs flag, helper functions,
-  limit_length (speed cap), pivot and sin() for camera height, connecting
-  a signal in code, @export node reference, a timer that is reset every frame,
-  RayCast3D (target_position, is_colliding, get_collider, add_exception),
-  groups, class_name, owner, SpringArm3D moves direct children,
-  CanvasLayer, find_children, material_overlay, is_instance_valid.
+  limit_length, pivot and sin() for camera height, connecting a signal in code,
+  @export node reference, a timer reset every frame, RayCast3D, groups,
+  class_name, owner, SpringArm3D moves direct children, CanvasLayer,
+  find_children, material_overlay, is_instance_valid,
+  inheritance (extends a script), override, "is" check, _unhandled_input,
+  custom Resource, autoload, @export_multiline, queue_free,
+  freed instance, tree_exiting signal.
 - Practice: change one shader number at a time and predict the result;
   debug a shader by showing a variable as gray.
 - Open check questions (not answered yet):
   1. What does Vector2(1, 0).angle() return?
-  2. Why is the ray 3 m (now 2.2 m) when the player reaches only about 2 m?
+  2. Why is the ray 2.2 m when the player reaches only about 2 m?
   3. Why do we wait one frame (await get_tree().process_frame) in the prompt?
+  4. Why check "current_target is Interactable" before interact()?
+  5. Why tree_exiting and not tree_exited?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M2.2: base interactable. One shared scene or script with an interact()
-function, in interactables/, with the group "interactable" already set.
-Then E calls interact() on the current target.
+M2.4: pages viewer. Crumpled paper in the center, readable text on a
+blurred background, closes with Escape. Open it when a note is collected
+(GameState.note_collected), for testing.

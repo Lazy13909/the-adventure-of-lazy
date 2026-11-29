@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://j01nuv1qi8uf"]
+
+[ext_resource type="Script" uid="uid://d01v5t1g2cv4j" path="res://interactables/note/note.gd" id="1_ukasa"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lm3re"]
+size = Vector3(0.41, 0.1, 0.285)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ukasa"]
+size = Vector3(0.41, 0.1, 0.285)
+
+[node name="Note" type="StaticBody3D" unique_id=514816902]
+script = ExtResource("1_ukasa")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1150192802]
+mesh = SubResource("BoxMesh_lm3re")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1808225319]
+shape = SubResource("BoxShape3D_ukasa")

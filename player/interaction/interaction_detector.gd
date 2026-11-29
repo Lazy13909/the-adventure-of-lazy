@@ -17,8 +17,23 @@ func _physics_process(_delta: float) -> void:
 			new_target = collider
 
 	if new_target != current_target:
-		current_target = new_target
-		target_changed.emit(current_target)
+		_set_target(new_target)
+
+func _set_target(new_target: Node3D) -> void:
+	# Stop listening to the old target.
+	if is_instance_valid(current_target):
+		current_target.tree_exiting.disconnect(_on_target_tree_exiting)
+
+	current_target = new_target
+
+	# Listen to the new target, so we know when it is deleted.
+	if current_target != null:
+		current_target.tree_exiting.connect(_on_target_tree_exiting)
+
+	target_changed.emit(current_target)
+
+func _on_target_tree_exiting() -> void:
+	_set_target(null)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
