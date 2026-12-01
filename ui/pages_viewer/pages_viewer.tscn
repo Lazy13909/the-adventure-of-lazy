@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dkooofevquobq"]
+
+[ext_resource type="Script" uid="uid://bxy2bmuuw88ik" path="res://ui/pages_viewer/pages_viewer.gd" id="1_pwxqe"]
+[ext_resource type="Shader" uid="uid://lsldgaxuekt8" path="res://shaders/blur.gdshader" id="1_sospn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nw8og"]
+shader = ExtResource("1_sospn")
+shader_parameter/blur_amount = 2.5
+shader_parameter/tint = Color(1, 1, 1, 0.45)
+
+[node name="PagesViewer" type="CanvasLayer" unique_id=1871056096]
+layer = 10
+script = ExtResource("1_pwxqe")
+
+[node name="Root" type="Control" parent="." unique_id=1564070525]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1106817150]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=403940919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paper" type="ColorRect" parent="Root/Center" unique_id=1275716482]
+custom_minimum_size = Vector2(640, 820)
+layout_mode = 2
+color = Color(0.8509804, 0.8117647, 0.72156864, 1)
+
+[node name="TextArea" type="Control" parent="Root/Center/Paper" unique_id=12931023]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 60.0
+offset_right = -60.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Blur" type="ColorRect" parent="Root/Center/Paper/TextArea" unique_id=1766908942]
+material = SubResource("ShaderMaterial_nw8og")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Paper/TextArea" unique_id=468826289]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Paper/TextArea/Margin" unique_id=1334812645]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Root/Center/Paper/TextArea/Margin/VBox" unique_id=1318345319]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="TextLabel" type="Label" parent="Root/Center/Paper/TextArea/Margin/VBox" unique_id=1084214290]
+custom_minimum_size = Vector2(472, 0)
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3

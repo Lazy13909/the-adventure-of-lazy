@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 29.11.2026
+Updated: 01.12.2026
  
 ## Setup
  
@@ -17,7 +17,7 @@ Updated: 29.11.2026
 |---|---|---|
 | M0 | Foundation | done |
 | M1 | Player systems | done (20.11.2026) |
-| M2 | Interaction, notes, journal | in progress (M2.1-M2.3 done 29.11.2026) |
+| M2 | Interaction, notes, journal | in progress (M2.1-M2.4 done, last 01.12.2026) |
 | M3 | Food and radial menu | todo |
 | M4 | Doors, keys, torches | todo |
 | M5 | Entry Hall and Kitchen | todo |
@@ -29,7 +29,7 @@ Updated: 29.11.2026
  
 ## Current milestone
  
-M2: Interaction, notes, journal. M2.1, M2.2, M2.3 are done. Next is M2.4.
+M2: Interaction, notes, journal. M2.1-M2.4 are done. Next is M2.5.
  
 ## Done
  
@@ -89,9 +89,32 @@ M2: Interaction, notes, journal. M2.1, M2.2, M2.3 are done. Next is M2.4.
     Fix: detector uses _set_target(). It connects to the target's
     tree_exiting signal (disconnects from the old one), and
     _on_target_tree_exiting() calls _set_target(null).
+- M2.4 pages viewer (01.12.2026, tested, no errors, blur checked):
+  - ui/pages_viewer/pages_viewer.tscn + pages_viewer.gd
+    (class_name PagesViewer extends CanvasLayer, Layer 10):
+    PagesViewer (CanvasLayer)
+    └── Root (Control, Full Rect)
+        ├── Dim (ColorRect, black, alpha 0.6, Full Rect)
+        └── Center (CenterContainer, Full Rect)
+            └── Paper (ColorRect, #d9cfb8, min size 640 x 820)
+                └── TextArea (Control, Full Rect, offsets 60)
+                    ├── Blur (ColorRect, ShaderMaterial blur.gdshader)
+                    └── Margin (MarginContainer, margins 24)
+                        └── VBox (VBoxContainer)
+                            ├── TitleLabel (Label, size 28)
+                            └── TextLabel (Label, size 22, autowrap Word
+                                (Smart), Expand Fill, min width 472)
+  - shaders/blur.gdshader: hint_screen_texture + filter_linear_mipmap,
+    textureLod(blur_amount 2.5), mixed with tint (white, alpha 0.45).
+  - API: open_note(note), close(), is_open(). Hidden in _ready().
+  - _input(): when visible, Escape (ui_cancel) closes, E (interact) is
+    marked as handled so the detector does not get it.
+  - For testing it opens on GameState.note_collected (to change in M2.5).
+  - Fixed warning: autowrap Label needs a custom minimum width
+    (640 - 60*2 - 24*2 = 472). Update it if paper size or margins change.
 ## In progress
  
-- Nothing. Next is M2.4.
+- Nothing. Next is M2.5.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
@@ -104,6 +127,10 @@ M2: Interaction, notes, journal. M2.1, M2.2, M2.3 are done. Next is M2.4.
   a wall on the right side. Check in M5 in the real rooms.
 - Future risk: ray reach gets a bit longer when the spring arm is short.
   Fine for now.
+- Pages viewer open: the player can still walk, the camera turns, and fear
+  damage ticks. Fix in M2.6.
+- Long notes may not fit on the paper (no scrolling). Add it only if a real
+  note is too long.
 - Future risk (M8): GameState.notes holds NoteData resources. Saving will
   need to store note ids, not the resources.
 ## Technical decisions
@@ -142,6 +169,10 @@ M2: Interaction, notes, journal. M2.1, M2.2, M2.3 are done. Next is M2.4.
 - Cutscene limit: 15 s; the ending may use up to 20 s.
 - Note #4 ends: "The door is the only way out. Don't wait. If you stay still, it never leaves you."
 - After the credits: end menu, Play again / Quit.
+- Pages viewer: always in the scene, shown and hidden with visible (not
+  created on every pickup). UI that blocks E uses _input() +
+  set_input_as_handled().
+- Greybox paper is a ColorRect; swap for a crumpled paper texture in M9.
 ## Open questions
  
 1. Main menu / pause menu: decide in M8.
@@ -162,7 +193,10 @@ M2: Interaction, notes, journal. M2.1, M2.2, M2.3 are done. Next is M2.4.
   find_children, material_overlay, is_instance_valid,
   inheritance (extends a script), override, "is" check, _unhandled_input,
   custom Resource, autoload, @export_multiline, queue_free,
-  freed instance, tree_exiting signal.
+  freed instance, tree_exiting signal, Control draw order (lower in tree =
+  on top), CenterContainer + custom minimum size, MarginContainer,
+  VBoxContainer, anchors Full Rect + offsets, Label autowrap min width,
+  screen texture + mipmaps blur (textureLod), _input vs _unhandled_input.
 - Practice: change one shader number at a time and predict the result;
   debug a shader by showing a variable as gray.
 - Open check questions (not answered yet):
@@ -171,10 +205,13 @@ M2: Interaction, notes, journal. M2.1, M2.2, M2.3 are done. Next is M2.4.
   3. Why do we wait one frame (await get_tree().process_frame) in the prompt?
   4. Why check "current_target is Interactable" before interact()?
   5. Why tree_exiting and not tree_exited?
+  6. Why does the viewer use _input and not _unhandled_input?
+  7. What do you see if Blur is moved below Margin in the Scene tree?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M2.4: pages viewer. Crumpled paper in the center, readable text on a
-blurred background, closes with Escape. Open it when a note is collected
-(GameState.note_collected), for testing.
+M2.5: journal (Tab). A list of all collected notes (GameState.notes).
+Selecting a note opens the pages viewer (PagesViewer.open_note()).
+Decide then: should picking up a note still open the viewer at once?
+After that: M2.6 pause rules.

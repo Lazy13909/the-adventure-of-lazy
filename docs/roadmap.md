@@ -1,6 +1,6 @@
 # Roadmap: The Adventure of Lazy
  
-**Updated:** 29.11.2026
+**Updated:** 01.12.2026
 **Based on:** GDD 1.3 (Section 14, original week plan) and all decisions up to 20.11.2026.
 **Rule:** this file is the working plan. GDD Section 14 is only the first estimate. If they differ, this file wins.
  
@@ -82,7 +82,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 - `[x]` **M2.1 Interaction detection and "E" prompt.** Done 24.11.2026. RayCast3D chosen (it matches what the player looks at; Area3D could pick the wrong object in the Kitchen). Ray, "E" prompt and target highlight all work.
 - `[x]` **M2.2 Base interactable.** Done 26.11.2026. `interactables/interactable.gd` (class_name Interactable, StaticBody3D). E calls `interact()`, children override `_on_interact()`.
 - `[x]` **M2.3 Note pickup.** Done 29.11.2026. NoteData resource (id, title, text). Collected notes are stored in `GameState` (autoload). The detector clears its target with `tree_exiting` when a note is deleted.
-- `[ ]` **M2.4 Pages viewer.** Crumpled paper in the center, readable text on a blurred background, closes with Escape.
+- `[x]` **M2.4 Pages viewer.** Done 01.12.2026. `ui/pages_viewer/` (CanvasLayer, Layer 10). Greybox paper with a blurred text box (`shaders/blur.gdshader`), Escape closes, E is blocked while open. Crumpled paper texture comes in M9.
 - `[ ]` **M2.5 Journal (Tab).** A list of all collected notes. Selecting a note opens the pages viewer.
 - `[ ]` **M2.6 Pause rules.** While the journal or viewer is open: no fear damage, no Stamina change, audio keeps playing.
 **Done when:** two test notes can be picked up, read, and reopened from the journal. Fear damage does not tick while they are open, and it continues after closing.
