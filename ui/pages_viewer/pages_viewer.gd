@@ -4,6 +4,7 @@ class_name PagesViewer extends CanvasLayer
 @onready var _text_label: Label = $Root/Center/Paper/TextArea/Margin/VBox/TextLabel
 
 func _ready() -> void:
+	add_to_group("blocking_ui")
 	visible = false
 	# For testing only. In M2.5 the journal will call open_note().
 	GameState.note_collected.connect(_on_note_collected)

@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 01.12.2026
+Updated: 03.12.2026
  
 ## Setup
  
@@ -17,7 +17,7 @@ Updated: 01.12.2026
 |---|---|---|
 | M0 | Foundation | done |
 | M1 | Player systems | done (20.11.2026) |
-| M2 | Interaction, notes, journal | in progress (M2.1-M2.4 done, last 01.12.2026) |
+| M2 | Interaction, notes, journal | in progress (M2.1-M2.5 done, last 03.12.2026) |
 | M3 | Food and radial menu | todo |
 | M4 | Doors, keys, torches | todo |
 | M5 | Entry Hall and Kitchen | todo |
@@ -29,7 +29,7 @@ Updated: 01.12.2026
  
 ## Current milestone
  
-M2: Interaction, notes, journal. M2.1-M2.4 are done. Next is M2.5.
+M2: Interaction, notes, journal. M2.1-M2.5 are done. Next is M2.6 (pause rules), the last M2 task.
  
 ## Done
  
@@ -109,12 +109,35 @@ M2: Interaction, notes, journal. M2.1-M2.4 are done. Next is M2.5.
   - API: open_note(note), close(), is_open(). Hidden in _ready().
   - _input(): when visible, Escape (ui_cancel) closes, E (interact) is
     marked as handled so the detector does not get it.
-  - For testing it opens on GameState.note_collected (to change in M2.5).
+  - Opens on GameState.note_collected (kept on purpose, decided in M2.5).
   - Fixed warning: autowrap Label needs a custom minimum width
     (640 - 60*2 - 24*2 = 472). Update it if paper size or margins change.
+- M2.5 journal (03.12.2026, tested, works):
+  - ui/journal/journal.tscn + journal.gd (class_name Journal extends
+    CanvasLayer, Layer 9, below the viewer):
+    Journal (CanvasLayer)
+    └── Root (Control, Full Rect)
+        ├── Dim (ColorRect, black, alpha 0.6, Full Rect)
+        └── CenterContainer (Full Rect)
+            └── Panel (PanelContainer, min size 500 x 600)
+                └── Margin (MarginContainer, margins 24)
+                    └── VBox (VBoxContainer)
+                        ├── TitleLabel (Label "Journal", size 28)
+                        └── NoteList (ItemList, size 22, vertical Expand)
+  - API: open(), close(), toggle(), is_open(). @export pages_viewer
+    (assigned in Main). Hidden in _ready().
+  - open() refills the list from GameState.notes (row index = note index),
+    shows the mouse, selects row 0, grab_focus(). close() captures the mouse.
+  - _input(): returns at once if the viewer is open. Tab (inventory)
+    toggles, Escape closes, E is blocked while open.
+  - item_activated (double-click or Enter) calls pages_viewer.open_note().
+    Escape in the viewer goes back to the journal (layers, no extra code).
+  - Bug fixed: a click captured the mouse (camera_controller.gd _input,
+    action mouse_captured). Fix: journal and viewer add_to_group("blocking_ui");
+    camera has _is_ui_open() and skips capture while one is open.
 ## In progress
  
-- Nothing. Next is M2.5.
+- Nothing. Next is M2.6.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
@@ -127,8 +150,8 @@ M2: Interaction, notes, journal. M2.1-M2.4 are done. Next is M2.5.
   a wall on the right side. Check in M5 in the real rooms.
 - Future risk: ray reach gets a bit longer when the spring arm is short.
   Fine for now.
-- Pages viewer open: the player can still walk, the camera turns, and fear
-  damage ticks. Fix in M2.6.
+- Journal or viewer open: the player can still walk and fear damage
+  ticks. Fix in M2.6. (Camera does not turn: mouse is visible.)
 - Long notes may not fit on the paper (no scrolling). Add it only if a real
   note is too long.
 - Future risk (M8): GameState.notes holds NoteData resources. Saving will
@@ -173,6 +196,11 @@ M2: Interaction, notes, journal. M2.1-M2.4 are done. Next is M2.5.
   created on every pickup). UI that blocks E uses _input() +
   set_input_as_handled().
 - Greybox paper is a ColorRect; swap for a crumpled paper texture in M9.
+- UI that must block the game (journal, viewer) joins group "blocking_ui"
+  and has is_open(). Other code asks the group (camera now, M2.6 pause later).
+- Journal is Layer 9, viewer Layer 10 (viewer always on top).
+- Note pickup (01.12.2026): the pages viewer still opens at once, AND the
+  note goes into the journal. The journal (Tab) is for rereading.
 ## Open questions
  
 1. Main menu / pause menu: decide in M8.
@@ -196,7 +224,9 @@ M2: Interaction, notes, journal. M2.1-M2.4 are done. Next is M2.5.
   freed instance, tree_exiting signal, Control draw order (lower in tree =
   on top), CenterContainer + custom minimum size, MarginContainer,
   VBoxContainer, anchors Full Rect + offsets, Label autowrap min width,
-  screen texture + mipmaps blur (textureLod), _input vs _unhandled_input.
+  screen texture + mipmaps blur (textureLod), _input vs _unhandled_input,
+  ItemList + item_activated, CanvasLayer layer order, Input.mouse_mode,
+  groups as a shared rule ("duck typing": any node with is_open()).
 - Practice: change one shader number at a time and predict the result;
   debug a shader by showing a variable as gray.
 - Open check questions (not answered yet):
@@ -207,11 +237,13 @@ M2: Interaction, notes, journal. M2.1-M2.4 are done. Next is M2.5.
   5. Why tree_exiting and not tree_exited?
   6. Why does the viewer use _input and not _unhandled_input?
   7. What do you see if Blur is moved below Margin in the Scene tree?
+  8. Why does the journal _input() return at once when the viewer is open?
+  9. Why can _is_ui_open() call is_open() on two different node types?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M2.5: journal (Tab). A list of all collected notes (GameState.notes).
-Selecting a note opens the pages viewer (PagesViewer.open_note()).
-Decide then: should picking up a note still open the viewer at once?
-After that: M2.6 pause rules.
+M2.6: pause rules. While the journal or viewer is open: no fear damage,
+no Stamina change, no player movement, audio keeps playing. Do not pause
+the whole tree. Idea: use the "blocking_ui" group (same as the camera).
+Then M2 is done: test the "Done when" in roadmap.md, then M3 (food).

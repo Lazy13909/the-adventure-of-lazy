@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://da5cvu5se11ma"]
+
+[ext_resource type="Script" uid="uid://bri4ax4kxuvjc" path="res://ui/journal/journal.gd" id="1_q8app"]
+
+[node name="Journal" type="CanvasLayer" unique_id=1013762168]
+layer = 9
+script = ExtResource("1_q8app")
+
+[node name="Root" type="Control" parent="." unique_id=1875197783]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=2141680708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=1174031445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center" unique_id=1003694498]
+custom_minimum_size = Vector2(500, 600)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel" unique_id=888610833]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel/Margin" unique_id=1623534288]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Root/Center/Panel/Margin/VBox" unique_id=685551062]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Journal"
+
+[node name="NoteList" type="ItemList" parent="Root/Center/Panel/Margin/VBox" unique_id=132943561]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22

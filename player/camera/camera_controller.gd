@@ -29,11 +29,17 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_visible"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event.is_action_pressed("mouse_captured"):
+	elif event.is_action_pressed("mouse_captured") and not _is_ui_open():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_from_vector(event.relative * mouse_acceleration)
+
+func _is_ui_open() -> bool:
+	for ui in get_tree().get_nodes_in_group("blocking_ui"):
+		if ui.is_open():
+			return true
+	return false
 
 func rotate_from_vector(vector: Vector2):
 	if vector.length() == 0: return
