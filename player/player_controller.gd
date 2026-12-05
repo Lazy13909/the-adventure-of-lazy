@@ -73,14 +73,21 @@ func _ready() -> void:
 	state_machine.start_machine(states)
 	
 func _input(_event: InputEvent) -> void:
+	if GameState.is_blocking_ui_open():
+		return
 	if Input.is_action_just_pressed("crouch"):
 		is_crouching = !is_crouching
 
 func _physics_process(delta: float) -> void:
-	movement_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward").rotated(-camera.global_rotation.y)
+	var ui_open: bool = GameState.is_blocking_ui_open()
+	if ui_open:
+		movement_input = Vector2.ZERO
+	else:
+		movement_input = Input.get_vector("move_left", "move_right", "move_forward", "move_backward").rotated(-camera.global_rotation.y)
 	vel_2d = Vector2(velocity.x, velocity.z)
 
-	update_stamina(delta)
+	if not ui_open:
+		update_stamina(delta)
 
 	if not is_on_floor():
 		var gravity_to_use: float = jump_gravity if velocity.y > 0.0 else fall_gravity
@@ -150,4 +157,4 @@ func set_crouch_height(crouching: bool) -> void:
 	collision_shape.position.y = target_height / 2
 
 func wants_to_jump() -> bool:
-	return Input.is_action_just_pressed("jump") and can_jump()
+	return Input.is_action_just_pressed("jump") and can_jump() and not GameState.is_blocking_ui_open()

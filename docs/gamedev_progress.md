@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 03.12.2026
+Updated: 05.12.2026
  
 ## Setup
  
@@ -17,7 +17,7 @@ Updated: 03.12.2026
 |---|---|---|
 | M0 | Foundation | done |
 | M1 | Player systems | done (20.11.2026) |
-| M2 | Interaction, notes, journal | in progress (M2.1-M2.5 done, last 03.12.2026) |
+| M2 | Interaction, notes, journal | done (05.12.2026) |
 | M3 | Food and radial menu | todo |
 | M4 | Doors, keys, torches | todo |
 | M5 | Entry Hall and Kitchen | todo |
@@ -29,7 +29,7 @@ Updated: 03.12.2026
  
 ## Current milestone
  
-M2: Interaction, notes, journal. M2.1-M2.5 are done. Next is M2.6 (pause rules), the last M2 task.
+M3: Food and radial menu. M2 is done (05.12.2026). Next is M3.1 (food pickup).
  
 ## Done
  
@@ -135,9 +135,19 @@ M2: Interaction, notes, journal. M2.1-M2.5 are done. Next is M2.6 (pause rules),
   - Bug fixed: a click captured the mouse (camera_controller.gd _input,
     action mouse_captured). Fix: journal and viewer add_to_group("blocking_ui");
     camera has _is_ui_open() and skips capture while one is open.
+- M2.6 pause rules (05.12.2026, tested, works). M2 is complete.
+  - GameState.is_blocking_ui_open(): loops over group "blocking_ui",
+    returns true if any node is_open(). One shared check.
+  - PlayerController: _input() returns while a UI is open (no crouch).
+    _physics_process(): movement_input = Vector2.ZERO and
+    update_stamina() is skipped while a UI is open. Gravity and
+    move_and_slide() still run. wants_to_jump() also checks the UI.
+  - FearDamage: _process() sets timer.paused = GameState.is_blocking_ui_open().
+    The timer keeps its time left and continues after closing.
+  - The whole tree is NOT paused, so audio keeps playing.
 ## In progress
  
-- Nothing. Next is M2.6.
+- Nothing. Next is M3.1.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
@@ -150,8 +160,6 @@ M2: Interaction, notes, journal. M2.1-M2.5 are done. Next is M2.6 (pause rules),
   a wall on the right side. Check in M5 in the real rooms.
 - Future risk: ray reach gets a bit longer when the spring arm is short.
   Fine for now.
-- Journal or viewer open: the player can still walk and fear damage
-  ticks. Fix in M2.6. (Camera does not turn: mouse is visible.)
 - Long notes may not fit on the paper (no scrolling). Add it only if a real
   note is too long.
 - Future risk (M8): GameState.notes holds NoteData resources. Saving will
@@ -197,7 +205,10 @@ M2: Interaction, notes, journal. M2.1-M2.5 are done. Next is M2.6 (pause rules),
   set_input_as_handled().
 - Greybox paper is a ColorRect; swap for a crumpled paper texture in M9.
 - UI that must block the game (journal, viewer) joins group "blocking_ui"
-  and has is_open(). Other code asks the group (camera now, M2.6 pause later).
+  and has is_open(). Other code asks GameState.is_blocking_ui_open()
+  (camera, player, fear damage). A future pause menu (M8) only joins the group.
+- Pausing (M2.6): no get_tree().paused (it would stop audio). Each system
+  checks the shared function; timers use Timer.paused, not stop().
 - Journal is Layer 9, viewer Layer 10 (viewer always on top).
 - Note pickup (01.12.2026): the pages viewer still opens at once, AND the
   note goes into the journal. The journal (Tab) is for rereading.
@@ -226,7 +237,9 @@ M2: Interaction, notes, journal. M2.1-M2.5 are done. Next is M2.6 (pause rules),
   VBoxContainer, anchors Full Rect + offsets, Label autowrap min width,
   screen texture + mipmaps blur (textureLod), _input vs _unhandled_input,
   ItemList + item_activated, CanvasLayer layer order, Input.mouse_mode,
-  groups as a shared rule ("duck typing": any node with is_open()).
+  groups as a shared rule ("duck typing": any node with is_open()),
+  Timer.paused vs stop() (paused keeps the time left, stop() resets it),
+  zero input instead of a pause flag (states brake by themselves).
 - Practice: change one shader number at a time and predict the result;
   debug a shader by showing a variable as gray.
 - Open check questions (not answered yet):
@@ -243,7 +256,6 @@ M2: Interaction, notes, journal. M2.1-M2.5 are done. Next is M2.6 (pause rules),
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M2.6: pause rules. While the journal or viewer is open: no fear damage,
-no Stamina change, no player movement, audio keeps playing. Do not pause
-the whole tree. Idea: use the "blocking_ui" group (same as the camera).
-Then M2 is done: test the "Done when" in roadmap.md, then M3 (food).
+M3.1: food pickup. A food counter in game_state.gd, no capacity limit.
+Food is an Interactable (like Note). Then M3.2 tutorial prompt, M3.3
+radial menu (hold Q). See roadmap.md M3.

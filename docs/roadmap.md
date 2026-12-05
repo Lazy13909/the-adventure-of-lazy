@@ -22,7 +22,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 |---|---|---|---|
 | M0 | Foundation | S | [x] |
 | M1 | Player systems | M | [x] |
-| M2 | Interaction, notes, journal | M | [~] |
+| M2 | Interaction, notes, journal | M | [x] |
 | M3 | Food and radial menu | M | [ ] |
 | M4 | Doors, keys, torches | M | [ ] |
 | M5 | Entry Hall and Kitchen | L | [ ] |
@@ -73,7 +73,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
  
 ---
  
-## M2: Interaction, notes, journal `[~]`
+## M2: Interaction, notes, journal `[x]`
  
 **Goal:** the player can look at an object, press E, and read a note.
 **Depends on:** M1.
@@ -84,7 +84,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 - `[x]` **M2.3 Note pickup.** Done 29.11.2026. NoteData resource (id, title, text). Collected notes are stored in `GameState` (autoload). The detector clears its target with `tree_exiting` when a note is deleted.
 - `[x]` **M2.4 Pages viewer.** Done 01.12.2026. `ui/pages_viewer/` (CanvasLayer, Layer 10). Greybox paper with a blurred text box (`shaders/blur.gdshader`), Escape closes, E is blocked while open. Crumpled paper texture comes in M9.
 - `[x]` **M2.5 Journal (Tab).** Done 03.12.2026. `ui/journal/` (CanvasLayer, Layer 9, ItemList). Tab or Escape closes, double-click or Enter opens the note in the viewer (Layer 10, on top). Pickup still opens the viewer at once. Journal and viewer are in group `blocking_ui`; the camera does not capture the mouse while one is open.
-- `[ ]` **M2.6 Pause rules.** While the journal or viewer is open: no fear damage, no Stamina change, audio keeps playing.
+- `[x]` **M2.6 Pause rules.** Done 05.12.2026. `GameState.is_blocking_ui_open()` checks group `blocking_ui`. While the journal or viewer is open: no movement, jump or crouch, no Stamina change, fear timer paused (`Timer.paused`). The tree is not paused, so audio keeps playing.
 **Done when:** two test notes can be picked up, read, and reopened from the journal. Fear damage does not tick while they are open, and it continues after closing.
  
 **Risks:** pausing the whole tree would also stop audio, so use `process_mode` or our own pause flag.

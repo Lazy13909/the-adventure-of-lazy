@@ -36,10 +36,7 @@ func _input(event: InputEvent) -> void:
 		rotate_from_vector(event.relative * mouse_acceleration)
 
 func _is_ui_open() -> bool:
-	for ui in get_tree().get_nodes_in_group("blocking_ui"):
-		if ui.is_open():
-			return true
-	return false
+	return GameState.is_blocking_ui_open()
 
 func rotate_from_vector(vector: Vector2):
 	if vector.length() == 0: return

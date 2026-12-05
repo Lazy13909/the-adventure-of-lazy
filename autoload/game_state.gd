@@ -17,3 +17,9 @@ func has_note(id: StringName) -> bool:
 		if note.id == id:
 			return true
 	return false
+
+func is_blocking_ui_open() -> bool:
+	for node in get_tree().get_nodes_in_group("blocking_ui"):
+		if node.is_open():
+			return true
+	return false

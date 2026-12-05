@@ -14,6 +14,9 @@ func _ready() -> void:
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
 
+func _process(_delta: float) -> void:
+	timer.paused = GameState.is_blocking_ui_open()
+
 func start_fear_damage() -> void:
 	if not timer.is_stopped():
 		return
