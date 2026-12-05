@@ -1,6 +1,6 @@
 # Roadmap: The Adventure of Lazy
  
-**Updated:** 01.12.2026
+**Updated:** 05.12.2026
 **Based on:** GDD 1.3 (Section 14, original week plan) and all decisions up to 20.11.2026.
 **Rule:** this file is the working plan. GDD Section 14 is only the first estimate. If they differ, this file wins.
  
@@ -99,7 +99,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 **Depends on:** M2 (interaction).
  
 **Tasks**
-- `[ ]` **M3.1 Food pickup.** A counter in `game_state.gd`. No capacity limit.
+- `[x]` **M3.1 Food pickup.** Done 05.12.2026. A counter in `game_state.gd`. No capacity limit.
 - `[ ]` **M3.2 One-time tutorial prompt** the first time food is picked up.
 - `[ ]` **M3.3 Radial menu.** Hold Q to open, choose Food, choose the number of portions with the visual stack. Each portion gives +20 Health (clamped by the Health setter).
 - `[ ]` **M3.4 Matches flag** in `game_state.gd` (used in M7).

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cjvm0b6ifl6hf"]
+
+[ext_resource type="Script" uid="uid://cuo6ynfh7jlbc" path="res://interactables/food/food.gd" id="1_271i4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukasa"]
+albedo_color = Color(0.8590294, 0.343898, 0.12570345, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8l1sn"]
+material = SubResource("StandardMaterial3D_ukasa")
+size = Vector3(0.2, 0.15, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8l1sn"]
+size = Vector3(0.2, 0.15, 0.2)
+
+[node name="Food" type="StaticBody3D" unique_id=565861278]
+script = ExtResource("1_271i4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=61020311]
+mesh = SubResource("BoxMesh_8l1sn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1943505393]
+shape = SubResource("BoxShape3D_8l1sn")

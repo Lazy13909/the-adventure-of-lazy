@@ -6,12 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://cxv60e4ag8yvo" path="res://ui/damage_overlay/damage_overlay.tscn" id="3_m1504"]
 [ext_resource type="PackedScene" uid="uid://pf56cwttk1eq" path="res://levels/jump_zone/jump_zone.tscn" id="5_ifaiv"]
 [ext_resource type="PackedScene" uid="uid://b3krbao4h5qqe" path="res://ui/interaction_prompt/interaction_prompt.tscn" id="6_5k4jt"]
-[ext_resource type="PackedScene" uid="uid://bppbh0w4bc3b7" path="res://interactables/test_box.tscn" id="7_qy63d"]
 [ext_resource type="PackedScene" uid="uid://j01nuv1qi8uf" path="res://interactables/note/note.tscn" id="8_etqu2"]
 [ext_resource type="Resource" uid="uid://dmwkoxvtclulh" path="res://interactables/note/note_test_1.tres" id="9_jw1n3"]
 [ext_resource type="Resource" uid="uid://c0on77rhb3jsa" path="res://interactables/note/note_test_2.tres" id="10_xdh4e"]
 [ext_resource type="PackedScene" uid="uid://dkooofevquobq" path="res://ui/pages_viewer/pages_viewer.tscn" id="11_xdh4e"]
 [ext_resource type="PackedScene" uid="uid://da5cvu5se11ma" path="res://ui/journal/journal.tscn" id="12_c7dyn"]
+[ext_resource type="PackedScene" uid="uid://cjvm0b6ifl6hf" path="res://interactables/food/food.tscn" id="13_1fput"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_72ix8"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -43,16 +43,6 @@ size = Vector3(2, 0.2, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ifaiv"]
 size = Vector3(2, 0.2, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71frx"]
-albedo_color = Color(0.78362215, 0.11524207, 0.14217314, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_afj1d"]
-material = SubResource("StandardMaterial3D_71frx")
-size = Vector3(0.2, 0.2, 0.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0n2ll"]
-size = Vector3(0.2, 0.2, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_71frx"]
 size = Vector3(0.41, 0.1, 0.285)
@@ -121,15 +111,6 @@ mesh = SubResource("BoxMesh_rqkgj")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Bed" unique_id=66445822]
 shape = SubResource("BoxShape3D_ifaiv")
 
-[node name="WrongObject" type="StaticBody3D" parent="Level" unique_id=1025466368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2725408, 0.20867908, 1.9394081)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/WrongObject" unique_id=486219362]
-mesh = SubResource("BoxMesh_afj1d")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/WrongObject" unique_id=542005263]
-shape = SubResource("BoxShape3D_0n2ll")
-
 [node name="NoteTest" type="StaticBody3D" parent="Level" unique_id=1465187889 groups=["interactable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3195271, 0.15435824, 1.8587625)
 
@@ -157,9 +138,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2, 0)
 
 [node name="InteractionPrompt" parent="." unique_id=965528038 instance=ExtResource("6_5k4jt")]
 
-[node name="testBox" parent="." unique_id=1411217323 instance=ExtResource("7_qy63d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.019242, 0.36477852, 0)
-
 [node name="Note1" parent="." unique_id=514816902 instance=ExtResource("8_etqu2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5411046, 0.14734364, -1.8028628)
 data = ExtResource("9_jw1n3")
@@ -168,7 +146,20 @@ data = ExtResource("9_jw1n3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5724065, 0.18616319, -2.2111661)
 data = ExtResource("10_xdh4e")
 
-[node name="PagesViewer" parent="." unique_id=1871056096 instance=ExtResource("11_xdh4e")]
+[node name="PagesViewer2" type="Node" parent="." unique_id=237516824]
 
-[node name="Journal" parent="." unique_id=1013762168 node_paths=PackedStringArray("pages_viewer") instance=ExtResource("12_c7dyn")]
+[node name="PagesViewer" parent="PagesViewer2" unique_id=1871056096 instance=ExtResource("11_xdh4e")]
+
+[node name="Journal" parent="PagesViewer2" unique_id=1013762168 node_paths=PackedStringArray("pages_viewer") instance=ExtResource("12_c7dyn")]
 pages_viewer = NodePath("../PagesViewer")
+
+[node name="Food2" type="Node" parent="." unique_id=686115858]
+
+[node name="Food" parent="Food2" unique_id=565861278 instance=ExtResource("13_1fput")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9951924, 0.19958681, -2.310577)
+
+[node name="Food2" parent="Food2" unique_id=1957584304 instance=ExtResource("13_1fput")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2900467, 0.19016719, -1.6995382)
+
+[node name="Food3" parent="Food2" unique_id=828610683 instance=ExtResource("13_1fput")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.679699, 0.17138702, 1.571681)

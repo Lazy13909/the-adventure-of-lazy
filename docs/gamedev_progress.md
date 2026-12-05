@@ -29,7 +29,7 @@ Updated: 05.12.2026
  
 ## Current milestone
  
-M3: Food and radial menu. M2 is done (05.12.2026). Next is M3.1 (food pickup).
+M3: Food and radial menu. M3.1 food pickup done (05.12.2026). Next is M3.2 (tutorial prompt).
  
 ## Done
  
@@ -145,15 +145,24 @@ M3: Food and radial menu. M2 is done (05.12.2026). Next is M3.1 (food pickup).
   - FearDamage: _process() sets timer.paused = GameState.is_blocking_ui_open().
     The timer keeps its time left and continues after closing.
   - The whole tree is NOT paused, so audio keeps playing.
+- M3.1 food pickup (05.12.2026, tested, works with 3 food items):
+  - GameState: signal food_changed(amount), var food: int with a setter
+    (max(0, value), emit only on change, prints "Food: N"),
+    add_food(amount = 1) does food += amount (goes through the setter).
+  - interactables/food/food.gd: class_name Food extends Interactable,
+    @export amount: int = 1. _on_interact(): GameState.add_food(amount),
+    then queue_free().
+  - interactables/food/food.tscn: Food (StaticBody3D) with MeshInstance3D
+    (BoxMesh 0.2 x 0.15 x 0.2, orange greybox) and CollisionShape3D.
 ## In progress
  
-- Nothing. Next is M3.1.
+- Nothing. Next is M3.2.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
 - stop_fear_damage() not used yet (needed in M7 ending and M8 lose condition).
 - Cannot jump while running (must release Shift first). Fine for now.
-- GameState prints "Notes collected" (debug print, remove in M10).
+- GameState prints "Notes collected" and "Food: N" (debug prints, remove in M10).
 - Future risk: min_stamina_to_run (25) exists in PlayerController, but the
   Running state only checks stamina <= 0. Check the feel in playtests.
 - Future risk: with the shoulder camera (X = 0.5), the camera can go into
@@ -212,6 +221,20 @@ M3: Food and radial menu. M2 is done (05.12.2026). Next is M3.1 (food pickup).
 - Journal is Layer 9, viewer Layer 10 (viewer always on top).
 - Note pickup (01.12.2026): the pages viewer still opens at once, AND the
   note goes into the journal. The journal (Tab) is for rereading.
+- Food (M3.1): a plain int counter in GameState, no capacity limit, same
+  setter + signal pattern as Health. No data resource needed.
+- Cleanup and refactor rules (05.12.2026):
+  - Keep one test level for trying new features. Do not put test objects
+    in real rooms. Delete a test file when nothing uses it any more.
+  - Test notes (note_test_*.tres) are replaced by real notes in M5.
+    Debug prints and logs are removed in M10.
+  - Short cleanup pass at the end of each milestone (like M1.3): names,
+    unused code, folders. Never in the middle of a feature or while a
+    bug is open. Commit before, test after.
+  - Refactor when: the same code is copied a third time, a file is hard
+    to read, or a new feature does not fit the current structure.
+  - Big structure change: M5.5 (one scene per room). After M8 (feature
+    freeze): bug fixes only, no big refactors.
 ## Open questions
  
 1. Main menu / pause menu: decide in M8.
@@ -252,10 +275,11 @@ M3: Food and radial menu. M2 is done (05.12.2026). Next is M3.1 (food pickup).
   7. What do you see if Blur is moved below Margin in the Scene tree?
   8. Why does the journal _input() return at once when the viewer is open?
   9. Why can _is_ui_open() call is_open() on two different node types?
+  10. One food has amount = 2. After all three pickups, what does Output print last?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M3.1: food pickup. A food counter in game_state.gd, no capacity limit.
-Food is an Interactable (like Note). Then M3.2 tutorial prompt, M3.3
-radial menu (hold Q). See roadmap.md M3.
+M3.2: one-time tutorial prompt the first time food is picked up
+(listen to GameState.food_changed). Then M3.3 radial menu (hold Q),
+M3.4 matches flag. See roadmap.md M3.

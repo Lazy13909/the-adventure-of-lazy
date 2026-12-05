@@ -2,6 +2,16 @@ extends Node
 ## Global game data. Registered as an autoload named "GameState".
 
 signal note_collected(note: NoteData)
+signal food_changed(amount: int)
+
+var food: int = 0:
+	set(value):
+		var new_value: int = max(0, value)
+		if new_value == food:
+			return
+		food = new_value
+		food_changed.emit(food)
+		print("Food: ", food)
 
 var notes: Array[NoteData] = []
 
@@ -11,6 +21,9 @@ func add_note(note: NoteData) -> void:
 	notes.append(note)
 	note_collected.emit(note)
 	print("Notes collected: ", notes.size())
+
+func add_food(amount: int = 1) -> void:
+	food += amount
 
 func has_note(id: StringName) -> bool:
 	for note in notes:
