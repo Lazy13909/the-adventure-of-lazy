@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 05.12.2026
+Updated: 06.12.2026
  
 ## Setup
  
@@ -29,7 +29,8 @@ Updated: 05.12.2026
  
 ## Current milestone
  
-M3: Food and radial menu. M3.1 food pickup done (05.12.2026). Next is M3.2 (tutorial prompt).
+M3: Food and radial menu. M3.1 food pickup (05.12.2026) and M3.2 food
+tutorial hint (06.12.2026) done. Next is M3.3 (radial menu).
  
 ## Done
  
@@ -154,9 +155,21 @@ M3: Food and radial menu. M3.1 food pickup done (05.12.2026). Next is M3.2 (tuto
     then queue_free().
   - interactables/food/food.tscn: Food (StaticBody3D) with MeshInstance3D
     (BoxMesh 0.2 x 0.15 x 0.2, orange greybox) and CollisionShape3D.
+- M3.2 food tutorial hint (06.12.2026, tested, works):
+  - ui/tutorial_hint/tutorial_hint.tscn + tutorial_hint.gd
+    (class_name TutorialHint extends CanvasLayer, Layer 5, in Main):
+    TutorialHint (CanvasLayer)
+    └── Margin (MarginContainer, Full Rect, Mouse Filter Ignore,
+        margin bottom 160)
+        └── HintLabel (Label, size 24, Center / Bottom, black outline 6)
+  - show_hint(text): Tween chain on modulate:a: fade in (fade_time 0.5),
+    tween_interval(show_time 4.0), fade out. Kills the old tween first.
+  - Listens to GameState.food_changed. One-time flag _food_hint_shown;
+    skips amount <= 0. Text: "You picked up food. Hold Q to eat it."
+  - Does NOT join "blocking_ui": the game keeps running.
 ## In progress
  
-- Nothing. Next is M3.2.
+- Nothing. Next is M3.3.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
@@ -169,6 +182,8 @@ M3: Food and radial menu. M3.1 food pickup done (05.12.2026). Next is M3.2 (tuto
   a wall on the right side. Check in M5 in the real rooms.
 - Future risk: ray reach gets a bit longer when the spring arm is short.
   Fine for now.
+- Future risk (M8): _food_hint_shown lives only in TutorialHint. After a
+  load, the hint could show again. Save it (or move it to GameState) in M8.
 - Long notes may not fit on the paper (no scrolling). Add it only if a real
   note is too long.
 - Future risk (M8): GameState.notes holds NoteData resources. Saving will
@@ -223,6 +238,9 @@ M3: Food and radial menu. M3.1 food pickup done (05.12.2026). Next is M3.2 (tuto
   note goes into the journal. The journal (Tab) is for rereading.
 - Food (M3.1): a plain int counter in GameState, no capacity limit, same
   setter + signal pattern as Health. No data resource needed.
+- Tutorial hints (M3.2): one reusable TutorialHint UI with show_hint(text).
+  Non-blocking (no pause, no key press needed). The M5.1 Space hint
+  reuses show_hint().
 - Cleanup and refactor rules (05.12.2026):
   - Keep one test level for trying new features. Do not put test objects
     in real rooms. Delete a test file when nothing uses it any more.
@@ -262,7 +280,9 @@ M3: Food and radial menu. M3.1 food pickup done (05.12.2026). Next is M3.2 (tuto
   ItemList + item_activated, CanvasLayer layer order, Input.mouse_mode,
   groups as a shared rule ("duck typing": any node with is_open()),
   Timer.paused vs stop() (paused keeps the time left, stop() resets it),
-  zero input instead of a pause flag (states brake by themselves).
+  zero input instead of a pause flag (states brake by themselves),
+  modulate.a for fading, Tween chain + tween_interval, tween.kill(),
+  one-time bool flag.
 - Practice: change one shader number at a time and predict the result;
   debug a shader by showing a variable as gray.
 - Open check questions (not answered yet):
@@ -276,10 +296,13 @@ M3: Food and radial menu. M3.1 food pickup done (05.12.2026). Next is M3.2 (tuto
   8. Why does the journal _input() return at once when the viewer is open?
   9. Why can _is_ui_open() call is_open() on two different node types?
   10. One food has amount = 2. After all three pickups, what does Output print last?
+  11. If you remove the line _food_hint_shown = true, what happens on the
+      2nd and 3rd food pickup?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M3.2: one-time tutorial prompt the first time food is picked up
-(listen to GameState.food_changed). Then M3.3 radial menu (hold Q),
-M3.4 matches flag. See roadmap.md M3.
+M3.3: radial menu (hold Q, choose Food, choose portions with the visual
+stack, +20 Health per portion, clamped). First decide: does it join
+"blocking_ui", and how is the mouse mode handled? Add the Q input action.
+Then M3.4 matches flag. See roadmap.md M3.

@@ -100,7 +100,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
  
 **Tasks**
 - `[x]` **M3.1 Food pickup.** Done 05.12.2026. A counter in `game_state.gd`. No capacity limit.
-- `[ ]` **M3.2 One-time tutorial prompt** the first time food is picked up.
+- `[x]` **M3.2 One-time tutorial prompt.** Done 06.12.2026. `ui/tutorial_hint/`: non-blocking text, fades in, stays 4 s, fades out. Reusable `show_hint(text)` (M5.1 Space hint).
 - `[ ]` **M3.3 Radial menu.** Hold Q to open, choose Food, choose the number of portions with the visual stack. Each portion gives +20 Health (clamped by the Health setter).
 - `[ ]` **M3.4 Matches flag** in `game_state.gd` (used in M7).
 **Done when:** 3 food items can be picked up. Q opens the menu. Eating 2 portions gives +40 Health, and Health never goes above 100. Mouse look still works after the menu closes.
