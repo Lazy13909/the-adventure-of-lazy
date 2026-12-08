@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ccmm0425gt5a7"]
+
+[ext_resource type="Script" uid="uid://cueqx87epeooy" path="res://ui/radial_menu/radial_menu.gd" id="1_ok54i"]
+[ext_resource type="Script" uid="uid://bhugc1mn6q3ve" path="res://ui/radial_menu/wheel.gd" id="1_pkr1m"]
+
+[node name="RadialMenu" type="CanvasLayer" unique_id=749854344]
+layer = 8
+script = ExtResource("1_ok54i")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=712187577]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="Wheel" type="Control" parent="ColorRect" unique_id=2067137442]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_pkr1m")
+
+[node name="FoodLabel" type="Label" parent="ColorRect/Wheel" unique_id=1908410280]
+layout_mode = 0
+offset_left = -40.0
+offset_top = -150.0
+offset_right = 40.0
+offset_bottom = -120.0
+text = "Food"
+horizontal_alignment = 1

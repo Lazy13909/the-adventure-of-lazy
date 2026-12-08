@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dkooofevquobq" path="res://ui/pages_viewer/pages_viewer.tscn" id="11_xdh4e"]
 [ext_resource type="PackedScene" uid="uid://da5cvu5se11ma" path="res://ui/journal/journal.tscn" id="12_c7dyn"]
 [ext_resource type="PackedScene" uid="uid://cjvm0b6ifl6hf" path="res://interactables/food/food.tscn" id="13_1fput"]
+[ext_resource type="PackedScene" uid="uid://ccmm0425gt5a7" path="res://ui/radial_menu/radial_menu.tscn" id="14_6yxbg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_72ix8"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,7 +37,7 @@ size = Vector3(12, 6, 0.2)
 size = Vector3(30, 0.2, 6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buxgw"]
-albedo_color = Color(0.7898877, 0.28661284, 0.22386622, 1)
+albedo_color = Color(0.7882353, 0.28627452, 0.22352941, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_rqkgj"]
 material = SubResource("StandardMaterial3D_buxgw")
@@ -166,3 +167,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2900467, 0.19016719, -1.69
 
 [node name="Food3" parent="Food2" unique_id=828610683 instance=ExtResource("13_1fput")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.679699, 0.17138702, 1.571681)
+
+[node name="RadialMenu" parent="." unique_id=749854344 instance=ExtResource("14_6yxbg")]
