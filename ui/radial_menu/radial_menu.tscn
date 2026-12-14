@@ -7,7 +7,7 @@
 layer = 8
 script = ExtResource("1_ok54i")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=712187577]
+[node name="Dim" type="ColorRect" parent="." unique_id=712187577]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -16,7 +16,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.4)
 
-[node name="Wheel" type="Control" parent="ColorRect" unique_id=2067137442]
+[node name="Wheel" type="Control" parent="Dim" unique_id=2067137442]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -28,7 +28,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_pkr1m")
 
-[node name="FoodLabel" type="Label" parent="ColorRect/Wheel" unique_id=1908410280]
+[node name="FoodLabel" type="Label" parent="Dim/Wheel" unique_id=1908410280]
 layout_mode = 0
 offset_left = -40.0
 offset_top = -150.0

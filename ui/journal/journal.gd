@@ -14,6 +14,8 @@ func _input(event: InputEvent) -> void:
 	if pages_viewer.is_open():
 		return
 	if event.is_action_pressed("inventory"):
+		if not visible and GameState.is_blocking_ui_open():
+			return
 		toggle()
 		get_viewport().set_input_as_handled()
 	elif visible and event.is_action_pressed("ui_cancel"):
