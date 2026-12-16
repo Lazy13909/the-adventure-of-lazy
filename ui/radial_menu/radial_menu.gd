@@ -1,10 +1,15 @@
 extends CanvasLayer
 
-@onready var wheel: Control = $Dim/Wheel
+@onready var wheel: RadialWheel = $Dim/Wheel
 
 func _ready() -> void:
 	add_to_group("blocking_ui")
 	visible = false
+
+func _process(_delta: float) -> void:
+	if not is_open():
+		return
+	wheel.update_selection(get_viewport().get_mouse_position())
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("radial_menu"):
@@ -22,6 +27,7 @@ func open() -> void:
 	visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_viewport().warp_mouse(wheel.global_position)
+	wheel.update_selection(wheel.global_position)
 
 func close() -> void:
 	visible = false
