@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 06.12.2026
+Updated: 17.12.2026
  
 ## Setup
  
@@ -30,8 +30,8 @@ Updated: 06.12.2026
 ## Current milestone
  
 M3: Food and radial menu. M3.1 food pickup (05.12.2026) and M3.2 food
-tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) done.
-Next is M3.4 (matches flag).
+tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) and M3.4 matches flag (17.12.2026) done.
+Next is the M3 cleanup pass.
  
 ## Done
  
@@ -180,9 +180,14 @@ Next is M3.4 (matches flag).
   - Left click on Food: player.health += 20 (setter clamps), food -= 1,
     count updates, menu stays open. E is blocked while open.
   - Journal: Tab does not open while another blocking UI is open.
+- M3.4 matches flag (17.12.2026, tested with the Remote tab, works).
+  GameState: signal matches_changed(has_matches: bool), var has_matches:
+  bool = false with a setter (no max(); return if unchanged; emit +
+  print "Has matches: X"). Used in M7 (matches pickup sets it, candle
+  and torch check it) and saved in M8.
 ## In progress
  
-- Nothing. Next is M3.4.
+- Nothing. Next is the M3 cleanup pass.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
@@ -322,5 +327,5 @@ Next is M3.4 (matches flag).
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M3.4: matches flag in game_state.gd (used in M7). Then M3 cleanup pass and
-M3 is done. See roadmap.md M3.
+M3 cleanup pass (short, see Technical decisions: Cleanup). Then M3 is done
+and M4 (doors, keys, torches) starts. See roadmap.md M3 and M4.

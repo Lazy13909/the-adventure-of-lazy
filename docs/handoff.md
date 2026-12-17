@@ -10,11 +10,10 @@ M0, M1, M2 done. M3.1 food pickup done (05.12.2026, tested, works).
 M3.2 food tutorial hint done (06.12.2026, tested, works).
 M3.3 radial menu done (17.12.2026, tested, works): hold Q, Food cell shows
 the count, each left click eats 1 (+20 HP), joins "blocking_ui".
-NEXT: M3.4 matches flag (task already given: in game_state.gd add signal
-matches_changed(has_matches) and var has_matches: bool = false with a
-setter like food, no max(); emit + print only on change; test with the
-Remote tab). The person writes it alone, then sends it for review.
-Then a short M3 cleanup pass, and M3 is done. "Done when" in roadmap.md.
+M3.4 matches flag done (17.12.2026, tested with Remote tab): GameState
+signal matches_changed(has_matches: bool), var has_matches: bool = false,
+setter returns if unchanged, emits, prints "Has matches: X".
+NEXT: short M3 cleanup pass, then M3 is done and M4 starts. "Done when" in roadmap.md.
 
 CODE STATE (new in M3.3)
 - Input action radial_menu = Q.
@@ -46,6 +45,7 @@ CODE STATE (new in M3.2)
   skips amount <= 0. Not in "blocking_ui" (game keeps running).
 
 CODE STATE (M3.1)
+- GameState (M3.4): matches_changed + has_matches flag (see STATUS).
 - GameState: signal food_changed(amount), var food: int with a setter
   (max(0, value), emit only on change, prints "Food: N"),
   add_food(amount = 1).

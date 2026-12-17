@@ -3,6 +3,7 @@ extends Node
 
 signal note_collected(note: NoteData)
 signal food_changed(amount: int)
+signal matches_changed(has_matches: bool)
 
 var food: int = 0:
 	set(value):
@@ -12,6 +13,14 @@ var food: int = 0:
 		food = new_value
 		food_changed.emit(food)
 		print("Food: ", food)
+		
+var has_matches: bool = false:
+	set(value):
+		if value == has_matches:
+			return
+		has_matches = value
+		matches_changed.emit(has_matches)
+		print("Has matches: ", has_matches)
 
 var notes: Array[NoteData] = []
 
