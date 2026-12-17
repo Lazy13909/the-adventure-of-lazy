@@ -168,4 +168,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2900467, 0.19016719, -1.69
 [node name="Food3" parent="Food2" unique_id=828610683 instance=ExtResource("13_1fput")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.679699, 0.17138702, 1.571681)
 
-[node name="RadialMenu" parent="." unique_id=749854344 instance=ExtResource("14_6yxbg")]
+[node name="RadialMenu" parent="." unique_id=749854344 node_paths=PackedStringArray("player") instance=ExtResource("14_6yxbg")]
+player = NodePath("../Player")

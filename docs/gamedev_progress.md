@@ -30,7 +30,8 @@ Updated: 06.12.2026
 ## Current milestone
  
 M3: Food and radial menu. M3.1 food pickup (05.12.2026) and M3.2 food
-tutorial hint (06.12.2026) done. Next is M3.3 (radial menu).
+tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) done.
+Next is M3.4 (matches flag).
  
 ## Done
  
@@ -167,9 +168,21 @@ tutorial hint (06.12.2026) done. Next is M3.3 (radial menu).
   - Listens to GameState.food_changed. One-time flag _food_hint_shown;
     skips amount <= 0. Text: "You picked up food. Hold Q to eat it."
   - Does NOT join "blocking_ui": the game keeps running.
+- M3.3 radial menu (17.12.2026, tested, works). ui/radial_menu/:
+  RadialMenu (CanvasLayer, Layer 8, in Main, group "blocking_ui",
+  @export player) > Dim (ColorRect) > Wheel (Control, Center, wheel.gd,
+  class_name RadialWheel) > FoodLabel + FoodCount (Labels).
+  - Hold Q (action radial_menu) opens: mouse VISIBLE + warp_mouse to center.
+    Release closes: mouse CAPTURED. Does not open if another UI is open.
+  - Wheel: _draw() circles + 4 lines (+45 deg), sector from
+    wrapi(roundi(offset.angle() / sector_size), 0, 4); -1 = inside the
+    small circle. Highlight = thick draw_arc. FOOD_SECTOR = 3 (top).
+  - Left click on Food: player.health += 20 (setter clamps), food -= 1,
+    count updates, menu stays open. E is blocked while open.
+  - Journal: Tab does not open while another blocking UI is open.
 ## In progress
  
-- Nothing. Next is M3.3.
+- Nothing. Next is M3.4.
 ## Known bugs
  
 - StateMachine is_log_enabled is on (turn off in M10).
@@ -231,6 +244,13 @@ tutorial hint (06.12.2026) done. Next is M3.3 (radial menu).
 - UI that must block the game (journal, viewer) joins group "blocking_ui"
   and has is_open(). Other code asks GameState.is_blocking_ui_open()
   (camera, player, fear damage). A future pause menu (M8) only joins the group.
+- Radial menu (06.12.2026): joins "blocking_ui" (movement, stamina, fear,
+  camera stop while open). Q held: mouse VISIBLE + moved to center, the
+  angle from center picks a sector. Q released: close + mouse CAPTURED.
+  Eating needs a click (release alone never eats). Action: radial_menu = Q.
+  16.12.2026: no portion stack. Food cell shows the count; each left click
+  eats 1 portion (+20 HP), menu stays open. GDD 9 updated.
+  Journal Tab does not open while another blocking UI is open.
 - Pausing (M2.6): no get_tree().paused (it would stop audio). Each system
   checks the shared function; timers use Timer.paused, not stop().
 - Journal is Layer 9, viewer Layer 10 (viewer always on top).
@@ -302,7 +322,5 @@ tutorial hint (06.12.2026) done. Next is M3.3 (radial menu).
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M3.3: radial menu (hold Q, choose Food, choose portions with the visual
-stack, +20 Health per portion, clamped). First decide: does it join
-"blocking_ui", and how is the mouse mode handled? Add the Q input action.
-Then M3.4 matches flag. See roadmap.md M3.
+M3.4: matches flag in game_state.gd (used in M7). Then M3 cleanup pass and
+M3 is done. See roadmap.md M3.

@@ -36,3 +36,12 @@ offset_right = 40.0
 offset_bottom = -120.0
 text = "Food"
 horizontal_alignment = 1
+
+[node name="FoodCount" type="Label" parent="Dim/Wheel" unique_id=1794346125]
+layout_mode = 0
+offset_left = 45.0
+offset_top = -170.0
+offset_right = 75.0
+offset_bottom = -144.0
+theme_override_font_sizes/font_size = 18
+text = "0"
