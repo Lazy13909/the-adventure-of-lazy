@@ -27,7 +27,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") and is_open():
 		get_viewport().set_input_as_handled()
-	elif is_open() and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	elif is_open() and _is_left_click(event):
 		_eat()
 		get_viewport().set_input_as_handled()
 
@@ -44,6 +44,9 @@ func close() -> void:
 
 func is_open() -> bool:
 	return visible
+
+func _is_left_click(event: InputEvent) -> bool:
+	return event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 
 func _eat() -> void:
 	if wheel.selected != RadialWheel.FOOD_SECTOR or GameState.food <= 0:
