@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dad2sghrmb83r"]
+
+[ext_resource type="Script" uid="uid://bwdr56ds623nd" path="res://interactables/door_key/door_key.gd" id="1_ev0bw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sc54m"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sc54m"]
+material = SubResource("StandardMaterial3D_sc54m")
+size = Vector3(0.2, 0.05, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ev0bw"]
+size = Vector3(0.3, 0.2, 0.2)
+
+[node name="DoorKey" type="StaticBody3D" unique_id=348677274]
+script = ExtResource("1_ev0bw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=224798714]
+mesh = SubResource("BoxMesh_sc54m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=692315001]
+shape = SubResource("BoxShape3D_ev0bw")

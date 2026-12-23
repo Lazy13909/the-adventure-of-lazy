@@ -1,5 +1,4 @@
-class_name Door
-extends Interactable
+class_name Door extends Interactable
 
 ## Hold LMB on the door and move the mouse to swing it (like Amnesia).
 
@@ -33,6 +32,11 @@ func _on_interact() -> void:
 	if is_locked:
 		print("Door is locked")
 
+func unlock() -> void:
+	if not is_locked:
+		return
+	is_locked = false
+	print("Door unlocked: ", name)
 
 func start_grab(grabber: Node3D) -> void:
 	if is_locked:
