@@ -1,6 +1,6 @@
 # Roadmap: The Adventure of Lazy
  
-**Updated:** 05.12.2026
+**Updated:** 23.12.2026
 **Based on:** GDD 1.3 (Section 14, original week plan) and all decisions up to 20.11.2026.
 **Rule:** this file is the working plan. GDD Section 14 is only the first estimate. If they differ, this file wins.
  
@@ -23,8 +23,8 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 | M0 | Foundation | S | [x] |
 | M1 | Player systems | M | [x] |
 | M2 | Interaction, notes, journal | M | [x] |
-| M3 | Food and radial menu | M | [ ] |
-| M4 | Doors, keys, torches | M | [ ] |
+| M3 | Food and radial menu | M | [x] |
+| M4 | Doors, keys, torches | M | [~] |
 | M5 | Entry Hall and Kitchen | L | [ ] |
 | M6 | Living Room and the Screamer | L | [ ] |
 | M7 | Bedroom and ending | L | [ ] |
@@ -93,7 +93,9 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
  
 ---
  
-## M3: Food and radial menu `[ ]`
+## M3: Food and radial menu `[x]`
+
+Done 17.12.2026 (incl. cleanup pass).
  
 **Goal:** the player can eat food to heal.
 **Depends on:** M2 (interaction).
@@ -101,8 +103,8 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 **Tasks**
 - `[x]` **M3.1 Food pickup.** Done 05.12.2026. A counter in `game_state.gd`. No capacity limit.
 - `[x]` **M3.2 One-time tutorial prompt.** Done 06.12.2026. `ui/tutorial_hint/`: non-blocking text, fades in, stays 4 s, fades out. Reusable `show_hint(text)` (M5.1 Space hint).
-- `[ ]` **M3.3 Radial menu.** Hold Q to open, choose Food, choose the number of portions with the visual stack. Each portion gives +20 Health (clamped by the Health setter).
-- `[ ]` **M3.4 Matches flag** in `game_state.gd` (used in M7).
+- `[x]` **M3.3 Radial menu.** Done 17.12.2026. Hold Q to open, choose Food (the cell shows the food count), each left click eats 1 portion (decided 16.12.2026, replaces the visual stack). Each portion gives +20 Health (clamped by the Health setter).
+- `[x]` **M3.4 Matches flag** in `game_state.gd` (used in M7). Done 17.12.2026. `signal matches_changed(has_matches)`, `var has_matches: bool` with a setter.
 **Done when:** 3 food items can be picked up. Q opens the menu. Eating 2 portions gives +40 Health, and Health never goes above 100. Mouse look still works after the menu closes.
  
 **Risks:** angle math for choosing a sector (atan2); mouse mode while the menu is open.
@@ -111,13 +113,13 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
  
 ---
  
-## M4: Doors, keys, torches `[ ]`
+## M4: Doors, keys, torches `[~]`
  
 **Goal:** the navigation language of the game works.
 **Depends on:** M2.
  
 **Tasks**
-- `[ ]` **M4.1 Door.** Open animation, locked or unlocked state.
+- `[x]` **M4.1 Door.** Hold LMB and move the mouse to swing it (Amnesia: The Bunker style), locked or unlocked state. Done 23.12.2026.
 - `[ ]` **M4.2 Key pickup and use.** The key is used immediately on the door. No inventory slot.
 - `[ ]` **M4.3 Torch.** Lit or unlit look (light and flame). A lit torch beside a door means "you can go here".
 - `[ ]` **M4.4 Placeholders** for the door and key sounds.
@@ -274,3 +276,4 @@ Combat, multiple enemy types, voice acting, branching story, mid-room saves, phy
 - Fade the character when the camera is very close to objects (only if the shoulder camera is not enough).
 - Camera can go into a wall on the right side (shoulder offset). Check in M5 when the real rooms exist.
  - M8 saves: store collected note ids, not NoteData resources.
+- Radial menu: you can eat at 100 Health and waste food. Maybe block eating at full Health (decide in playtesting).

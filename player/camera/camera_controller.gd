@@ -32,7 +32,7 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("mouse_captured") and not GameState.is_blocking_ui_open():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not GameState.is_grabbing_door:
 		rotate_from_vector(event.relative * mouse_acceleration)
 
 func rotate_from_vector(vector: Vector2) -> void:

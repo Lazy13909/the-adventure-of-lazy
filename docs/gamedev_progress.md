@@ -1,9 +1,9 @@
 # Game Dev Progress
-Updated: 17.12.2026
+Updated: 23.12.2026
  
 ## Setup
  
-- Godot version: 4.7
+- Godot version: 4.8 (upgraded from 4.7 on 23.12.2026)
 - OS: Windows
 - Language: GDScript (tabs for indentation, see .editorconfig)
 - Editor: VS Code
@@ -18,8 +18,8 @@ Updated: 17.12.2026
 | M0 | Foundation | done |
 | M1 | Player systems | done (20.11.2026) |
 | M2 | Interaction, notes, journal | done (05.12.2026) |
-| M3 | Food and radial menu | todo |
-| M4 | Doors, keys, torches | todo |
+| M3 | Food and radial menu | done (17.12.2026) |
+| M4 | Doors, keys, torches | in progress (M4.1 done) |
 | M5 | Entry Hall and Kitchen | todo |
 | M6 | Living Room and the Screamer (vertical slice) | todo |
 | M7 | Bedroom and ending | todo |
@@ -29,9 +29,11 @@ Updated: 17.12.2026
  
 ## Current milestone
  
-M3: Food and radial menu. M3.1 food pickup (05.12.2026) and M3.2 food
+M4: Doors, keys, torches. M4.1 door done (23.12.2026). Next is M4.2 (key).
+M3 done (17.12.2026).
+M3: M3.1 food pickup (05.12.2026) and M3.2 food
 tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) and M3.4 matches flag (17.12.2026) done.
-Next is the M3 cleanup pass.
+M3 cleanup pass done (17.12.2026).
  
 ## Done
  
@@ -185,11 +187,42 @@ Next is the M3 cleanup pass.
   bool = false with a setter (no max(); return if unchanged; emit +
   print "Has matches: X"). Used in M7 (matches pickup sets it, candle
   and torch check it) and saved in M8.
+- M3 cleanup pass (17.12.2026, tested, works): camera_controller.gd
+  _is_ui_open() removed (calls GameState.is_blocking_ui_open() directly),
+  type hints added (mouse_acceleration, joystick_direction,
+  rotate_from_vector -> void). radial_menu.gd: new _is_left_click(event).
+  wheel.gd: comment that FOOD_SECTOR = 3 is only true for 4 sectors.
+  tutorial_hint.gd was not reviewed in this pass (clean in M3.2).
+  Bug found and fixed in the pass: "_is_left_click" without "(event)" is
+  a Callable, always true, so every mouse move ate 1 food.
+- M4.1 door (23.12.2026, the person reports it works, on Godot 4.8):
+  Amnesia: The Bunker style. Hold LMB on the door and move the mouse to swing it.
+  - interactables/door/door.tscn: Door (AnimatableBody3D, door.gd, origin
+    = hinge) > MeshInstance3D + CollisionShape3D, both 1.0 x 2.1 x 0.1 at
+    Position (0.5, 1.05, 0).
+  - door.gd: class_name Door extends Interactable. @export is_locked,
+    max_angle_degrees (90-180, default 120), push_strength 0.5 (degrees per
+    pixel), max_speed 300, friction 400, grab_distance 2.5.
+  - start_grab(grabber): locked -> prints "Door is locked". Else saves the
+    grabber, finds the side with dot (_side = 1 or -1), sets
+    GameState.is_grabbing_door = true.
+  - _input(): mouse up/down adds to _mouse_push, LMB released -> _release().
+  - _physics_process(): holding = speed from the mouse; released = friction
+    slows the door. Angle clamped 0..max. Lets go if the player is too far
+    or a blocking UI opens.
+  - Input action grab = LMB. interaction_detector.gd calls start_grab().
+    camera_controller.gd does not turn while is_grabbing_door is true.
+  - Bug fixed on the way: the door spun around its middle, because the mesh
+    was centered on the origin. The origin must be the hinge.
 ## In progress
  
-- Nothing. Next is the M3 cleanup pass.
+- Nothing. Next is M4.2 (key).
 ## Known bugs
  
+- The prompt shows "[E]" on a door, but the door uses LMB. Fix in M4.2 or M4.4.
+- The door can push the player when it swings into them. Watch it in M5.
+- Future risk (M5.5): if a door is deleted while it is held,
+  GameState.is_grabbing_door stays true and the camera stays locked.
 - StateMachine is_log_enabled is on (turn off in M10).
 - stop_fear_damage() not used yet (needed in M7 ending and M8 lose condition).
 - Cannot jump while running (must release Shift first). Fine for now.
@@ -256,6 +289,10 @@ Next is the M3 cleanup pass.
   16.12.2026: no portion stack. Food cell shows the count; each left click
   eats 1 portion (+20 HP), menu stays open. GDD 9 updated.
   Journal Tab does not open while another blocking UI is open.
+- Doors (21.12.2026): Amnesia: The Bunker style direct manipulation, hold
+  LMB + mouse (scripted, not physics). No Tween, no E toggle. Each door has
+  max_angle_degrees 90-180. E does not open doors. Ending door (35 deg)
+  may be scripted in M7 with AnimationPlayer.
 - Pausing (M2.6): no get_tree().paused (it would stop audio). Each system
   checks the shared function; timers use Timer.paused, not stop().
 - Journal is Layer 9, viewer Layer 10 (viewer always on top).
@@ -307,7 +344,16 @@ Next is the M3 cleanup pass.
   Timer.paused vs stop() (paused keeps the time left, stop() resets it),
   zero input instead of a pause flag (states brake by themselves),
   modulate.a for fading, Tween chain + tween_interval, tween.kill(),
-  one-time bool flag.
+  one-time bool flag, bool flag with a setter (no clamp needed),
+  function call f(x) vs Callable f (a Callable is always true in an if),
+  read the git diff first when a bug starts right after a change.
+- Seen in M4.1: AnimatableBody3D, origin as hinge, super._ready(), direct
+  manipulation, velocity + friction, move_toward, Euler, global_basis,
+  Quaternion (idea only), "is" for type checks.
+- Needs practice: dot product. Tables and text did not help. An interactive
+  picture was made (dot = length of a shadow):
+  https://claude.ai/artifact/NqQArHiZXtDDePKVvkvxyx
+  Not confirmed yet that it is clear.
 - Practice: change one shader number at a time and predict the result;
   debug a shader by showing a variable as gray.
 - Open check questions (not answered yet):
@@ -323,9 +369,24 @@ Next is the M3 cleanup pass.
   10. One food has amount = 2. After all three pickups, what does Output print last?
   11. If you remove the line _food_hint_shown = true, what happens on the
       2nd and 3rd food pickup?
+  12. With 8 sectors, how many degrees apart are the lines?
+  13. offset (30, 20) -> which sector? Health 90, 2 clicks -> Health and food used?
+  14. Why check is_blocking_ui_open() before the radial menu opens?
+  15. Why does a bool need no max()? If has_matches = true is set two
+      times, how many Output lines appear?
+  16. After the cleanup, what happens if you press mouse_captured while
+      the radial menu is open? Why?
+  17. Door at 0 degrees: why does dot not change when you move only sideways?
+  18. You stand behind the door (_side = -1) and move the mouse 4 px up.
+      How much does _angle change? Bigger or smaller?
+  19. current_target is a Food. What are "is Door" and "is Interactable"?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M3 cleanup pass (short, see Technical decisions: Cleanup). Then M3 is done
-and M4 (doors, keys, torches) starts. See roadmap.md M3 and M4.
+M4.2 Key pickup and use: the key is used immediately on its door, no
+inventory slot. Start with the concept: how does a key know its door?
+(@export reference to the Door, and an unlock() function on the Door.)
+First decide what "used immediately" means: picking up the key unlocks the
+door at once, or the player must still go to the door and use it.
+See roadmap.md M4 and GDD 5.

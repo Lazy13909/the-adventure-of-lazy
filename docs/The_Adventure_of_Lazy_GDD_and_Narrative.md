@@ -2,7 +2,7 @@
 
 ### Game Design Document & Narrative Bible
 
-**Version:** 1.3 (revised 19.10.2026) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.7 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
+**Version:** 1.3 (revised 19.10.2026) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.8 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
 
 ## Table of Contents
 
@@ -78,6 +78,8 @@ Each room is a self-contained loop of exploration and problem-solving that gates
 | **Input**        | **Action**                                                                                                                                               |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **E**            | Context-sensitive interact: pick up items, open drawers, read notes, light a torch or candle (requires Matches when lighting a flame)                    |
+| ---              | ---                                                                                                                                                      |
+| **LMB** (hold)   | Grab a door and move the mouse up/down to swing it. On release the door stays, or slows down and stops after a hard flick. The camera does not turn while the door is held. |
 | ---              | ---                                                                                                                                                      |
 | **Tab**          | Open/close the journal: a list of every note collected so far. Selecting a note opens it in the pages viewer. The game pauses while the journal is open. |
 | ---              | ---                                                                                                                                                      |
@@ -235,7 +237,7 @@ If the player's Health reaches 0, the game restarts from the last checkpoint —
 - **Top-left HUD:** Health and Stamina bars.
 - **Interaction prompt:** Contextual "E" prompt for picking up, reading, and interacting with objects.
 - **Journal:** Opens on Tab press and shows a list of all collected notes. Selecting a note opens the pages viewer. The game pauses while the journal or the pages viewer is open (no fear damage, no Stamina change), but the audio keeps playing.
-- **Radial menu:** A BioShock-style radial menu is used to eat food. The player opens it with a dedicated key (key not chosen yet), selects Food, and then chooses how many portions to eat using a visual stack (layered UI), where the portions are shown stacked on top of each other.
+- **Radial menu:** A BioShock-style radial menu is used to eat food. The player holds Q to open it and points the mouse at Food. The Food cell shows how many portions the player carries. Each left click eats one portion (+20 Health), and the menu stays open until Q is released. (Changed 16.12.2026: replaces the earlier "visual stack" idea; simpler to play.)
 - **Pages viewer:** A crumpled sheet of paper appears in the center of the screen. To help the player read the difficult handwriting, a text with a blurred background will be placed over it; closes with Escape.
 - **Damage feedback:** Red blotches flash across the whole screen each time the player loses Health (see 3.4).
 - **End menu:** After the credits: the main menu, as at the start of the game, but now New game is enabled rather than grayed out or Quit.
@@ -249,7 +251,7 @@ If the player's Health reaches 0, the game restarts from the last checkpoint —
 
 ## 11\. Technical Requirements
 
-- **Engine:** Godot 4.7
+- **Engine:** Godot 4.8
 - **Target platform:** PC (Windows build), distributed via itch.io
 - **Target performance:** Stable 60 FPS on mid-range hardware; the small, linear level set (4 rooms, no open world) should keep this achievable without heavy optimization work
 - **Save data:** Simple local checkpoint save (per-room), no cloud sync required for v1

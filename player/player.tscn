@@ -17,7 +17,7 @@ script = ExtResource("1_635qg")
 [node name="Erika" parent="." unique_id=1943358974 instance=ExtResource("3_nh4ur")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Erika" index="0" unique_id=735508750]
+[node name="Skeleton3D" parent="Erika" index="0" unique_id=1524326574]
 bones/1/position = Vector3(0, 0.10181561, 3.0172718e-08)
 bones/1/scale = Vector3(1, 0.9999997, 0.9999997)
 bones/2/position = Vector3(2.525e-09, 0.101330385, 7.2731936e-08)

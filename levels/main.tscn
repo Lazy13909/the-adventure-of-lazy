@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://da5cvu5se11ma" path="res://ui/journal/journal.tscn" id="12_c7dyn"]
 [ext_resource type="PackedScene" uid="uid://cjvm0b6ifl6hf" path="res://interactables/food/food.tscn" id="13_1fput"]
 [ext_resource type="PackedScene" uid="uid://ccmm0425gt5a7" path="res://ui/radial_menu/radial_menu.tscn" id="14_6yxbg"]
+[ext_resource type="PackedScene" uid="uid://c4dkexclw3ee8" path="res://interactables/door/door.tscn" id="15_4fc0e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_72ix8"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -70,12 +71,12 @@ transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -3.4
 [node name="Level" type="Node3D" parent="." unique_id=240195984]
 
 [node name="DividerWallLeft" type="CSGMesh3D" parent="Level" unique_id=861669021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6066923, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6066923, -1.704468)
 use_collision = true
 mesh = SubResource("BoxMesh_buxgw")
 
 [node name="DividerWallRight" type="CSGMesh3D" parent="Level" unique_id=407521015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.607, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.312959, 0, 1.607, 1.8639319)
 use_collision = true
 mesh = SubResource("BoxMesh_buxgw")
 
@@ -170,3 +171,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.679699, 0.17138702, 1.5716
 
 [node name="RadialMenu" parent="." unique_id=749854344 node_paths=PackedStringArray("player") instance=ExtResource("14_6yxbg")]
 player = NodePath("../Player")
+
+[node name="Door" parent="." unique_id=1135616496 instance=ExtResource("15_4fc0e")]
+transform = Transform3D(-5.3983566e-08, 0, 1.235, 0, 1.235, 0, -1.235, 0, -5.3983566e-08, 0, 1.4018954, 0.547)
+
+[node name="Door2" parent="." unique_id=237399789 instance=ExtResource("15_4fc0e")]
+transform = Transform3D(-1.235, 0, -1.0796713e-07, 0, 1.235, 0, 1.0796713e-07, 0, -1.235, -0.8390446, 1.4018954, -1.5326266)
+rotation_edit_mode = 2
+is_locked = true

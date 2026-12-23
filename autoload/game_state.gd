@@ -24,6 +24,8 @@ var has_matches: bool = false:
 
 var notes: Array[NoteData] = []
 
+var is_grabbing_door: bool = false
+
 func add_note(note: NoteData) -> void:
 	if has_note(note.id):
 		return

@@ -39,3 +39,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		if current_target is Interactable:
 			current_target.interact()
+	elif event.is_action_pressed("grab"):
+		if current_target is Door:
+			current_target.start_grab(owner.player)
