@@ -119,8 +119,8 @@ Done 17.12.2026 (incl. cleanup pass).
 **Depends on:** M2.
  
 **Tasks**
-- `[x]` **M4.1 Door.** Hold LMB and move the mouse to swing it (Amnesia: The Bunker style), locked or unlocked state. Done 23.12.2026.
-- `[ ]` **M4.2 Key pickup and use.** The key is used immediately on the door. No inventory slot.
+- `[x]` **M4.1 Door.** Hold LMB and move the mouse left/right to swing it (Amnesia: The Bunker style), locked or unlocked state. Done 23.12.2026.
+- `[x]` **M4.2 Key pickup and use.** Done 23.12.2026. `interactables/door_key/`. Picking up the key unlocks its door at once. No inventory slot.
 - `[ ]` **M4.3 Torch.** Lit or unlit look (light and flame). A lit torch beside a door means "you can go here".
 - `[ ]` **M4.4 Placeholders** for the door and key sounds.
 **Done when:** a test room has a locked door and a key somewhere else. The door opens only with the key. Two lit torches mark an open door. An unlit torch is dark.

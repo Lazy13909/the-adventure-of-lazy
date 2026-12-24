@@ -19,7 +19,7 @@ Updated: 23.12.2026
 | M1 | Player systems | done (20.11.2026) |
 | M2 | Interaction, notes, journal | done (05.12.2026) |
 | M3 | Food and radial menu | done (17.12.2026) |
-| M4 | Doors, keys, torches | in progress (M4.1 done) |
+| M4 | Doors, keys, torches | in progress (M4.1, M4.2 done) |
 | M5 | Entry Hall and Kitchen | todo |
 | M6 | Living Room and the Screamer (vertical slice) | todo |
 | M7 | Bedroom and ending | todo |
@@ -29,7 +29,8 @@ Updated: 23.12.2026
  
 ## Current milestone
  
-M4: Doors, keys, torches. M4.1 door done (23.12.2026). Next is M4.2 (key).
+M4: Doors, keys, torches. M4.1 door and M4.2 key done (23.12.2026).
+Next is M4.3 (torch).
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
 tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) and M3.4 matches flag (17.12.2026) done.
@@ -206,7 +207,7 @@ M3 cleanup pass done (17.12.2026).
   - start_grab(grabber): locked -> prints "Door is locked". Else saves the
     grabber, finds the side with dot (_side = 1 or -1), sets
     GameState.is_grabbing_door = true.
-  - _input(): mouse up/down adds to _mouse_push, LMB released -> _release().
+  - _input(): mouse left/right adds to _mouse_push, LMB released -> _release().
   - _physics_process(): holding = speed from the mouse; released = friction
     slows the door. Angle clamped 0..max. Lets go if the player is too far
     or a blocking UI opens.
@@ -214,12 +215,24 @@ M3 cleanup pass done (17.12.2026).
     camera_controller.gd does not turn while is_grabbing_door is true.
   - Bug fixed on the way: the door spun around its middle, because the mesh
     was centered on the origin. The origin must be the hinge.
+- M4.2 key (23.12.2026, the person reports it works; commit "key pickup and use"):
+  - interactables/door_key/door_key.tscn: DoorKey (StaticBody3D) >
+    MeshInstance3D (BoxMesh 0.2 x 0.05 x 0.08, yellow) + CollisionShape3D
+    (box 0.3 x 0.2 x 0.2, bigger than the mesh so it is easy to aim at).
+  - door_key.gd: class_name DoorKey extends Interactable, @export door: Door.
+    _on_interact(): no door -> push_warning, the key stays. Else
+    door.unlock(), then queue_free().
+  - door.gd: new unlock(): is_locked = false, prints "Door unlocked: <name>".
+  - main.tscn: DoorKey opens Doors/Door2 (is_locked = true). Test objects
+    are now grouped under the nodes notes, Foods, Doors, PagesViewer.
+  - In the repo, the door mesh and collision are at Position (0.5, 0, 0),
+    and both doors in main.tscn are scaled by 1.235.
 ## In progress
  
-- Nothing. Next is M4.2 (key).
+- Nothing. Next is M4.3 (torch).
 ## Known bugs
  
-- The prompt shows "[E]" on a door, but the door uses LMB. Fix in M4.2 or M4.4.
+- The prompt shows "[E]" on a door, but the door uses LMB. Fix in M4.4.
 - The door can push the player when it swings into them. Watch it in M5.
 - Future risk (M5.5): if a door is deleted while it is held,
   GameState.is_grabbing_door stays true and the camera stays locked.
@@ -293,6 +306,8 @@ M3 cleanup pass done (17.12.2026).
   LMB + mouse (scripted, not physics). No Tween, no E toggle. Each door has
   max_angle_degrees 90-180. E does not open doors. Ending door (35 deg)
   may be scripted in M7 with AnimationPlayer.
+- Keys (23.12.2026): picking up a key unlocks its door at once (no inventory,
+  no "has key" flag). The key calls unlock() on the door. Class name DoorKey.
 - Pausing (M2.6): no get_tree().paused (it would stop audio). Each system
   checks the shared function; timers use Timer.paused, not stop().
 - Journal is Layer 9, viewer Layer 10 (viewer always on top).
@@ -347,6 +362,9 @@ M3 cleanup pass done (17.12.2026).
   one-time bool flag, bool flag with a setter (no clamp needed),
   function call f(x) vs Callable f (a Callable is always true in an if),
   read the git diff first when a bug starts right after a change.
+- Used in M4.2: @export reference from one object to another in the level
+  (set in main.tscn, not in door_key.tscn), a method that changes its own
+  state (door.unlock() instead of door.is_locked = false).
 - Seen in M4.1: AnimatableBody3D, origin as hinge, super._ready(), direct
   manipulation, velocity + friction, move_toward, Euler, global_basis,
   Quaternion (idea only), "is" for type checks.
@@ -377,16 +395,18 @@ M3 cleanup pass done (17.12.2026).
   16. After the cleanup, what happens if you press mouse_captured while
       the radial menu is open? Why?
   17. Door at 0 degrees: why does dot not change when you move only sideways?
-  18. You stand behind the door (_side = -1) and move the mouse 4 px up.
+  18. You stand behind the door (_side = -1) and move the mouse 4 px left.
       How much does _angle change? Bigger or smaller?
   19. current_target is a Food. What are "is Door" and "is Interactable"?
+  20. Why does "[E]" disappear after the key is deleted?
+  21. You add a second key and a second locked door. Do you need new code?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M4.2 Key pickup and use: the key is used immediately on its door, no
-inventory slot. Start with the concept: how does a key know its door?
-(@export reference to the Door, and an unlock() function on the Door.)
-First decide what "used immediately" means: picking up the key unlocks the
-door at once, or the player must still go to the door and use it.
-See roadmap.md M4 and GDD 5.
+M4.3 Torch: a lit or unlit look (flame and light). A lit torch beside a
+door means "you can go here". Start with the concept: how does the torch
+know that its door is unlocked? (Idea: the Door emits a signal in unlock(),
+and the torch listens.) M7 also needs a torch the player can light with
+matches (GameState.has_matches), so keep the lit state simple to reuse.
+See roadmap.md M4 and GDD 4.2.

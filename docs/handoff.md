@@ -1,7 +1,7 @@
 HANDOFF: The Adventure of Lazy (23.12.2026)
 Godot 4.8 (upgraded from 4.7 on 23.12.2026), GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.3, roadmap.md and gamedev_progress.md (23.12.2026, after M4.1) are in
+GDD 1.3, roadmap.md and gamedev_progress.md (23.12.2026, after M4.2) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
@@ -9,15 +9,28 @@ new ideas go to "Ideas for later", update notes after each milestone.
 STATUS
 M0, M1, M2, M3 done. M4 in progress.
 M4.1 Door done (23.12.2026, the person reports it works on Godot 4.8).
-NEXT: M4.2 Key pickup and use. The key is used immediately, no inventory slot.
-First decide: does picking up the key unlock the door at once, or must the
-player go to the door? "Done when" for M4 is in roadmap.md.
+M4.2 Key done (23.12.2026, the person reports it works).
+NEXT: M4.3 Torch. Lit or unlit look (flame and light). A lit torch beside a
+door means "you can go here". Explain the concepts first: how does the torch
+know that its door is unlocked? (Idea: a signal from Door.unlock().)
+Then M4.4: placeholder sounds for door and key, and the prompt fix for doors.
+"Done when" for M4 is in roadmap.md. After M4.4: short cleanup pass.
 
-CODE STATE (new in M4.1)
+CODE STATE (new in M4.2)
+- interactables/door_key/: door_key.tscn + door_key.gd (class_name DoorKey
+  extends Interactable, @export door: Door). E -> door.unlock() +
+  queue_free(). No door assigned -> push_warning and the key stays.
+- door.gd: unlock() sets is_locked = false, prints "Door unlocked: <name>".
+- main.tscn: DoorKey -> Doors/Door2 (is_locked = true). Test objects are
+  grouped under the nodes notes, Foods, Doors, PagesViewer.
+- All of this is pushed to GitHub (master, commit "key pickup and use").
+
+CODE STATE (M4.1)
 - interactables/door/: door.tscn + door.gd (class_name Door extends
   Interactable). Door (AnimatableBody3D, origin = hinge) > MeshInstance3D +
-  CollisionShape3D, both 1.0 x 2.1 x 0.1 at Position (0.5, 1.05, 0).
-- Hold LMB (action grab) and move the mouse up/down to swing the door.
+  CollisionShape3D, both 1.0 x 2.1 x 0.1 at Position (0.5, 0, 0).
+  Both doors in main.tscn are scaled by 1.235.
+- Hold LMB (action grab) and move the mouse left/right to swing the door.
   Release: it stays, or friction stops it after a hard flick.
 - @export is_locked, max_angle_degrees (90-180, default 120), push_strength
   0.5 (degrees per pixel), max_speed 300, friction 400, grab_distance 2.5.
@@ -26,8 +39,6 @@ CODE STATE (new in M4.1)
 - Side: to_grabber.dot(_closed_forward) > 0 -> _side = 1, else -1.
 - GameState.is_grabbing_door: the camera does not turn while it is true.
 - The door lets go if the player is > 2.5 m away or a blocking UI opens.
-- This describes the code given in the chat. The person may have tuned it,
-  so ask for door.gd before changing it.
 
 CODE STATE (M3.3, M3.4)
 - Input action radial_menu = Q.
@@ -92,12 +103,14 @@ FOLDERS (res://)
 autoload/, player/ (character/, camera/, state_machine/, fear_damage/,
 interaction/), ui/ (hud/, damage_overlay/, interaction_prompt/,
 pages_viewer/, journal/, tutorial_hint/, radial_menu/), levels/ (kitchen/, jump_zone/),
-interactables/ (note/, food/), shaders/, audio/, assets/, docs/.
+interactables/ (note/, food/, door/, door_key/), shaders/, audio/, assets/, docs/.
 Rename files only in the Godot FileSystem dock (Windows: use a _tmp name).
 
 DECISIONS
 - Doors: direct manipulation with LMB, scripted, not physics. E does not
   open doors. Ending door may use AnimationPlayer (M7).
+- Keys: picking up a key unlocks its door at once. No inventory step and
+  no "has key" flag. The torch (M4.3) and sound (M4.4) give the feedback.
 - Every E object extends Interactable; behavior in _on_interact().
 - E uses _unhandled_input; UI that blocks E uses _input + handled.
 - Viewer and journal always exist in Main; show/hide with visible.
@@ -121,7 +134,7 @@ DECISIONS
   M5, debug prints in M10. After M8 feature freeze: no big refactors.
 
 KNOWN TODO / RISKS
-- The prompt shows "[E]" on a door, but the door uses LMB.
+- The prompt shows "[E]" on a door, but the door uses LMB (fix in M4.4).
 - The door can push the player when it swings into them (watch in M5).
 - M5.5: a door deleted while held leaves is_grabbing_door true.
 - You can eat at 100 HP and waste food ("Ideas for later").
@@ -139,7 +152,9 @@ LEARNING NOTES
   picture https://claude.ai/artifact/NqQArHiZXtDDePKVvkvxyx (dot = shadow).
   Not confirmed yet that it is clear.
 - Open from M4.1: why does dot not change when you move sideways?; behind
-  the door, 4 px up -> _angle change?; Food: "is Door", "is Interactable"?
+  the door, 4 px left -> _angle change?; Food: "is Door", "is Interactable"?
+- Open from M4.2: why does "[E]" disappear after the key is deleted?;
+  second key + second door -> new code?
 - Numeric examples and small visuals help a lot.
 - If "I don't understand": big picture first, then ask which part.
 - M2.6 check question answered: paused keeps the time left (correct);

@@ -79,7 +79,7 @@ Each room is a self-contained loop of exploration and problem-solving that gates
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **E**            | Context-sensitive interact: pick up items, open drawers, read notes, light a torch or candle (requires Matches when lighting a flame)                    |
 | ---              | ---                                                                                                                                                      |
-| **LMB** (hold)   | Grab a door and move the mouse up/down to swing it. On release the door stays, or slows down and stops after a hard flick. The camera does not turn while the door is held. |
+| **LMB** (hold)   | Grab a door and move the mouse left/right to swing it. On release the door stays, or slows down and stops after a hard flick. The camera does not turn while the door is held. |
 | ---              | ---                                                                                                                                                      |
 | **Tab**          | Open/close the journal: a list of every note collected so far. Selecting a note opens it in the pages viewer. The game pauses while the journal is open. |
 | ---              | ---                                                                                                                                                      |
