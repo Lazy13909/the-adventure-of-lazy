@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 23.12.2026
+Updated: 24.12.2026
  
 ## Setup
  
@@ -19,7 +19,7 @@ Updated: 23.12.2026
 | M1 | Player systems | done (20.11.2026) |
 | M2 | Interaction, notes, journal | done (05.12.2026) |
 | M3 | Food and radial menu | done (17.12.2026) |
-| M4 | Doors, keys, torches | in progress (M4.1, M4.2 done) |
+| M4 | Doors, keys, torches | in progress (M4.1, M4.2, M4.3 done) |
 | M5 | Entry Hall and Kitchen | todo |
 | M6 | Living Room and the Screamer (vertical slice) | todo |
 | M7 | Bedroom and ending | todo |
@@ -29,8 +29,9 @@ Updated: 23.12.2026
  
 ## Current milestone
  
-M4: Doors, keys, torches. M4.1 door and M4.2 key done (23.12.2026).
-Next is M4.3 (torch).
+M4: Doors, keys, torches. M4.1 door and M4.2 key done (23.12.2026),
+M4.3 torch done (24.12.2026).
+Next is M4.4 (placeholder sounds, prompt fix for doors).
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
 tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) and M3.4 matches flag (17.12.2026) done.
@@ -227,9 +228,23 @@ M3 cleanup pass done (17.12.2026).
     are now grouped under the nodes notes, Foods, Doors, PagesViewer.
   - In the repo, the door mesh and collision are at Position (0.5, 0, 0),
     and both doors in main.tscn are scaled by 1.235.
+- M4.3 torch (24.12.2026, the person reports it works):
+  - interactables/torch/torch.tscn: Torch (Node3D, torch.gd) >
+    Handle (MeshInstance3D, brown cylinder), Flame (MeshInstance3D, orange
+    sphere with emission, Y 0.28), OmniLight3D (Y 0.3, orange, energy 2,
+    range 4).
+  - torch.gd: class_name Torch extends Node3D. @export is_lit with a setter
+    (saves the value, calls _update_look()). _update_look() returns if
+    not is_node_ready(), else shows/hides Flame and OmniLight3D.
+  - @export door: Door. In _ready(): if a door is set,
+    is_lit = not door.is_locked, and door.unlocked is connected to
+    _on_door_unlocked() (is_lit = true). No door: the Is Lit checkbox is used.
+  - door.gd: new signal unlocked, sent at the end of unlock().
+  - main.tscn: Torches/Torch (-0.25, 2, 1) -> Doors/Door, and
+    Torches/Torch2 (5.5, 2, 1) -> Doors/Door2.
 ## In progress
  
-- Nothing. Next is M4.3 (torch).
+- Nothing. Next is M4.4.
 ## Known bugs
  
 - The prompt shows "[E]" on a door, but the door uses LMB. Fix in M4.4.
@@ -308,6 +323,12 @@ M3 cleanup pass done (17.12.2026).
   may be scripted in M7 with AnimationPlayer.
 - Keys (23.12.2026): picking up a key unlocks its door at once (no inventory,
   no "has key" flag). The key calls unlock() on the door. Class name DoorKey.
+- Torches (24.12.2026): the door does not know its torches. It sends the
+  signal unlocked, and each torch listens to its own door. A torch reads
+  door.is_locked at the start, because an open door never sends the signal.
+  Torch is a Node3D, not an Interactable, so it shows no "[E]". In M7 the
+  player lights a torch with matches; decide then how to add E.
+  Do not put a torch inside a Door node (it would swing with the door).
 - Pausing (M2.6): no get_tree().paused (it would stop audio). Each system
   checks the shared function; timers use Timer.paused, not stop().
 - Journal is Layer 9, viewer Layer 10 (viewer always on top).
@@ -365,6 +386,10 @@ M3 cleanup pass done (17.12.2026).
 - Used in M4.2: @export reference from one object to another in the level
   (set in main.tscn, not in door_key.tscn), a method that changes its own
   state (door.unlock() instead of door.is_locked = false).
+- Used in M4.3: setter vs regular variable, is_node_ready(), a custom signal
+  (declare, connect, emit), one object listens to another, emission,
+  OmniLight3D. Explained in detail on request; the check questions are
+  not answered yet, so understanding is not confirmed.
 - Seen in M4.1: AnimatableBody3D, origin as hinge, super._ready(), direct
   manipulation, velocity + friction, move_toward, Euler, global_basis,
   Quaternion (idea only), "is" for type checks.
@@ -400,13 +425,22 @@ M3 cleanup pass done (17.12.2026).
   19. current_target is a Food. What are "is Door" and "is Interactable"?
   20. Why does "[E]" disappear after the key is deleted?
   21. You add a second key and a second locked door. Do you need new code?
+  22. In the is_lit setter, _update_look() comes before is_lit = value. The
+      torch is dark and you set is_lit = true. What do you see?
+  23. What must happen on the screen when health changes?
+  24. The game is running and you turn Is Lit on in the Remote tab. Is
+      is_node_ready() true or false?
+  25. You want two torches beside Door2. What do you do? New code?
+  26. M4.4 sound on unlock: what changes, the signal line, the emit() line,
+      or only the list of listeners?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M4.3 Torch: a lit or unlit look (flame and light). A lit torch beside a
-door means "you can go here". Start with the concept: how does the torch
-know that its door is unlocked? (Idea: the Door emits a signal in unlock(),
-and the torch listens.) M7 also needs a torch the player can light with
-matches (GameState.has_matches), so keep the lit state simple to reuse.
-See roadmap.md M4 and GDD 4.2.
+M4.4: placeholder sounds for the door and the key, and the prompt fix
+(the prompt shows "[E]" on a door, but the door uses LMB).
+Start with check question 26: the sound can listen to the door's signal
+unlocked, like the torch. The key is deleted with queue_free(), so a sound
+player inside the key would stop at once. Plan where the sound lives.
+Then the final M4 test ("Done when" in roadmap.md: one open door needs two
+lit torches) and a short cleanup pass.

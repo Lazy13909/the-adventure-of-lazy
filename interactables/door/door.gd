@@ -2,6 +2,8 @@ class_name Door extends Interactable
 
 ## Hold LMB on the door and move the mouse to swing it (like Amnesia).
 
+signal unlocked
+
 @export var is_locked: bool = false
 @export_range(90.0, 180.0) var max_angle_degrees: float = 120.0
 ## Degrees per pixel of mouse movement.
@@ -37,6 +39,7 @@ func unlock() -> void:
 		return
 	is_locked = false
 	print("Door unlocked: ", name)
+	unlocked.emit()
 
 func start_grab(grabber: Node3D) -> void:
 	if is_locked:

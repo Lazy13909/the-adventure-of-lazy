@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://ccmm0425gt5a7" path="res://ui/radial_menu/radial_menu.tscn" id="14_6yxbg"]
 [ext_resource type="PackedScene" uid="uid://c4dkexclw3ee8" path="res://interactables/door/door.tscn" id="15_4fc0e"]
 [ext_resource type="PackedScene" uid="uid://dad2sghrmb83r" path="res://interactables/door_key/door_key.tscn" id="16_21ko3"]
+[ext_resource type="PackedScene" uid="uid://b5r61w55mpqvs" path="res://interactables/torch/torch.tscn" id="17_s07ge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_72ix8"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -187,3 +188,14 @@ is_locked = true
 [node name="DoorKey" parent="." unique_id=348677274 node_paths=PackedStringArray("door") instance=ExtResource("16_21ko3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.2, 1.5)
 door = NodePath("../Doors/Door2")
+
+[node name="Torches" type="Node" parent="." unique_id=1283748278]
+
+[node name="Torch" parent="Torches" unique_id=282179443 node_paths=PackedStringArray("door") instance=ExtResource("17_s07ge")]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, -0.25, 2, 1)
+door = NodePath("../../Doors/Door")
+
+[node name="Torch2" parent="Torches" unique_id=1143993643 node_paths=PackedStringArray("door") instance=ExtResource("17_s07ge")]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 5.5, 2, 1)
+is_lit = true
+door = NodePath("../../Doors/Door2")

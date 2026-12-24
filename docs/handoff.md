@@ -1,22 +1,33 @@
-HANDOFF: The Adventure of Lazy (23.12.2026)
+HANDOFF: The Adventure of Lazy (24.12.2026)
 Godot 4.8 (upgraded from 4.7 on 23.12.2026), GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.3, roadmap.md and gamedev_progress.md (23.12.2026, after M4.2) are in
+GDD 1.3, roadmap.md and gamedev_progress.md (24.12.2026, after M4.3) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
 
 STATUS
 M0, M1, M2, M3 done. M4 in progress.
-M4.1 Door done (23.12.2026, the person reports it works on Godot 4.8).
-M4.2 Key done (23.12.2026, the person reports it works).
-NEXT: M4.3 Torch. Lit or unlit look (flame and light). A lit torch beside a
-door means "you can go here". Explain the concepts first: how does the torch
-know that its door is unlocked? (Idea: a signal from Door.unlock().)
-Then M4.4: placeholder sounds for door and key, and the prompt fix for doors.
-"Done when" for M4 is in roadmap.md. After M4.4: short cleanup pass.
+M4.1 Door and M4.2 Key done (23.12.2026).
+M4.3 Torch done (24.12.2026, the person reports it works).
+NEXT: M4.4. Placeholder sounds for the door and the key, and the prompt fix
+for doors ("[E]" is shown, but doors use LMB). Concept first: who plays the
+sound? The door's signal unlocked can be used, like the torch does. The key
+is deleted on pickup (queue_free), so a sound player inside it would stop.
+Then the final M4 test (one open door needs two lit torches) and a short
+cleanup pass. "Done when" for M4 is in roadmap.md.
 
-CODE STATE (new in M4.2)
+CODE STATE (new in M4.3)
+- interactables/torch/: torch.tscn + torch.gd (class_name Torch extends
+  Node3D). Torch > Handle, Flame (MeshInstance3D), OmniLight3D.
+- @export is_lit (setter: save, then _update_look()), @export door: Door.
+  _ready(): is_lit = not door.is_locked, connects door.unlocked to
+  _on_door_unlocked() (is_lit = true). No door -> uses the Is Lit checkbox.
+- door.gd: signal unlocked, sent at the end of unlock().
+- main.tscn: Torches/Torch -> Doors/Door, Torches/Torch2 -> Doors/Door2.
+- On 24.12.2026 (18:32) M4.3 was not on GitHub yet. Check for the commit.
+
+CODE STATE (M4.2)
 - interactables/door_key/: door_key.tscn + door_key.gd (class_name DoorKey
   extends Interactable, @export door: Door). E -> door.unlock() +
   queue_free(). No door assigned -> push_warning and the key stays.
@@ -103,7 +114,7 @@ FOLDERS (res://)
 autoload/, player/ (character/, camera/, state_machine/, fear_damage/,
 interaction/), ui/ (hud/, damage_overlay/, interaction_prompt/,
 pages_viewer/, journal/, tutorial_hint/, radial_menu/), levels/ (kitchen/, jump_zone/),
-interactables/ (note/, food/, door/, door_key/), shaders/, audio/, assets/, docs/.
+interactables/ (note/, food/, door/, door_key/, torch/), shaders/, audio/, assets/, docs/.
 Rename files only in the Godot FileSystem dock (Windows: use a _tmp name).
 
 DECISIONS
@@ -111,6 +122,8 @@ DECISIONS
   open doors. Ending door may use AnimationPlayer (M7).
 - Keys: picking up a key unlocks its door at once. No inventory step and
   no "has key" flag. The torch (M4.3) and sound (M4.4) give the feedback.
+- Torches listen to their door; the door does not know them. Torch is a
+  Node3D (no "[E]"). Lighting it with matches comes in M7.
 - Every E object extends Interactable; behavior in _on_interact().
 - E uses _unhandled_input; UI that blocks E uses _input + handled.
 - Viewer and journal always exist in Main; show/hide with visible.
@@ -155,6 +168,10 @@ LEARNING NOTES
   the door, 4 px left -> _angle change?; Food: "is Door", "is Interactable"?
 - Open from M4.2: why does "[E]" disappear after the key is deleted?;
   second key + second door -> new code?
+- Open from M4.3 (questions 22-26 in gamedev_progress.md): setter order,
+  is_node_ready, two torches on one door, what changes for the sound.
+- The person asks for line-by-line explanations of new code. Setters,
+  is_node_ready() and signals were explained; not confirmed yet.
 - Numeric examples and small visuals help a lot.
 - If "I don't understand": big picture first, then ask which part.
 - M2.6 check question answered: paused keeps the time left (correct);
