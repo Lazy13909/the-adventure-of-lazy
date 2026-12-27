@@ -1,7 +1,6 @@
 class_name PlayerCrouchIdleState extends PlayerState
 
 static var state_name = "PlayerCrouchIdleState"
-var stop_force: float = 3.0
 
 func get_state_name() -> String:
 	return state_name
@@ -33,4 +32,4 @@ func physics_process(delta: float) -> void:
 		state_machine.transition(PlayerCrouchWalkState.state_name)
 		return
 
-	player.brake(PlayerWalkingState.walking_speed * stop_force, delta)
+	player.brake(player.acceleration, delta)

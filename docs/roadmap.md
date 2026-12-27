@@ -1,7 +1,7 @@
 # Roadmap: The Adventure of Lazy
  
-**Updated:** 24.12.2026
-**Based on:** GDD 1.3 (Section 14, original week plan) and all decisions up to 20.11.2026.
+**Updated:** 27.12.2026
+**Based on:** GDD 1.4 (Section 14, original week plan) and all decisions up to 20.11.2026.
 **Rule:** this file is the working plan. GDD Section 14 is only the first estimate. If they differ, this file wins.
  
 ## How we use this plan
@@ -122,7 +122,8 @@ Done 17.12.2026 (incl. cleanup pass).
 - `[x]` **M4.1 Door.** Hold LMB and move the mouse left/right to swing it (Amnesia: The Bunker style), locked or unlocked state. Done 23.12.2026.
 - `[x]` **M4.2 Key pickup and use.** Done 23.12.2026. `interactables/door_key/`. Picking up the key unlocks its door at once. No inventory slot.
 - `[x]` **M4.3 Torch.** Done 24.12.2026. `interactables/torch/`. Lit or unlit look (light and flame). A lit torch beside a door means "you can go here". The door sends the signal `unlocked`, and its torch lights up.
-- `[ ]` **M4.4 Placeholders** for the door and key sounds.
+- `[x]` **M4.4 Placeholders.** Done 27.12.2026. Door unlock sound (the key has no own sound), "[LMB]" prompt on doors. Also fixed: sliding on sharp turns, new movement speeds.
+- `[ ]` **M4.5 Greybox corridor** (`levels/corridor/`, decided 25.12.2026). Two doors left, two right, the final door at the far end. Used for the final M4 test. It replaces the old test rooms in Main.
 **Done when:** a test room has a locked door and a key somewhere else. The door opens only with the key. Two lit torches mark an open door. An unlit torch is dark.
  
 **Risks:** door collision and animation; too many lights hurting performance.
@@ -186,7 +187,7 @@ Done 17.12.2026 (incl. cleanup pass).
   1. After reading Note #4, an unsettling ambient cue starts.
   2. Key #3 unlocks the final door, which opens about 35 degrees.
   3. Only white for 3-5 seconds.
-  4. The camera turns 180 degrees and shows the Bedroom in complete disarray.
+  4. The camera turns 180 degrees and shows the corridor in complete disarray.
   5. Within 10 seconds, fade to black, then the credits.
   6. Call `stop_fear_damage()`.
 - `[ ]` **M7.4 Credits scene** (simple text). For now, IDK what to add
@@ -268,7 +269,10 @@ Combat, multiple enemy types, voice acting, branching story, mid-room saves, phy
 2. After the final door: does the Screamer still follow the player? (sequel hook)
 3. Which puzzles give +10 Health? Decide in M5.
 4. Confirm the changes above are pasted into the GDD.
-5. M7.2 says "note #3 under the bed". GDD says Note #3 is in the Living Room, Key #3 is under the mattress, and Note #4 appears on the door after the candle is lit. Fix M7.2 before M7.
+5. The main hall (25.12.2026): the Living Room bookshelf blocks the way onward in the GDD, but in a hall the way onward is the corridor. Decide what the shelf blocks before M6.
+6. The main hall: do finished rooms stay open or close? Decide in M5.
+7. A key in a room scene cannot be assigned to a door in the corridor scene in the Inspector unless both are visible in Main. Solve in M5.5.
+8. M7.2 says "note #3 under the bed". GDD says Note #3 is in the Living Room, Key #3 is under the mattress, and Note #4 appears on the door after the candle is lit. Fix M7.2 before M7.
 ## Ideas for later
 
 (write new ideas here, not into the current milestone)
@@ -277,3 +281,6 @@ Combat, multiple enemy types, voice acting, branching story, mid-room saves, phy
 - Camera can go into a wall on the right side (shoulder offset). Check in M5 when the real rooms exist.
  - M8 saves: store collected note ids, not NoteData resources.
 - Radial menu: you can eat at 100 Health and waste food. Maybe block eating at full Health (decide in playtesting).
+- Sounds through walls: Godot does not make a sound quieter behind a wall, only by distance. The door unlock sound is clearly heard in the next room. Tune Unit Size in M5 (real rooms) or M9 (audio), not in M4.
+- Interaction prompt: replace the text "[E]" / "[LMB]" with an image, like in Amnesia: The Bunker (idea 27.12.2026). Suggested for M9.4. Only ui/interaction_prompt/ changes. Update GDD Section 9 then.
+- Movement speeds: the animations fit about walk 1.8, run 4.6, crouch 1.3 m/s (measured from the feet, 27.12.2026). If a speed is different, change the animation speed too (custom_speed in play()).

@@ -1,7 +1,6 @@
 class_name PlayerCrouchWalkState extends PlayerState
 
 static var state_name = "PlayerCrouchWalkState"
-static var crouch_walking_speed: float = 2.0
 
 func get_state_name() -> String:
 	return state_name
@@ -33,5 +32,5 @@ func physics_process(delta: float) -> void:
 		state_machine.transition(PlayerCrouchIdleState.state_name)
 		return
 
-	player.accelerate(crouch_walking_speed, delta)
+	player.accelerate(player.crouch_speed, delta)
 	player.rotate_skin_toward_input(delta)

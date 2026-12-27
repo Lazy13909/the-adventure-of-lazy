@@ -1,23 +1,32 @@
-HANDOFF: The Adventure of Lazy (24.12.2026)
-Godot 4.8 (upgraded from 4.7 on 23.12.2026), GDScript (tabs), VS Code, Windows.
+HANDOFF: The Adventure of Lazy (27.12.2026)
+Godot 4.8, GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.3, roadmap.md and gamedev_progress.md (24.12.2026, after M4.3) are in
+GDD 1.4, roadmap.md and gamedev_progress.md (27.12.2026, after M4.4) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
 
 STATUS
-M0, M1, M2, M3 done. M4 in progress.
-M4.1 Door and M4.2 Key done (23.12.2026).
-M4.3 Torch done (24.12.2026, the person reports it works).
-NEXT: M4.4. Placeholder sounds for the door and the key, and the prompt fix
-for doors ("[E]" is shown, but doors use LMB). Concept first: who plays the
-sound? The door's signal unlocked can be used, like the torch does. The key
-is deleted on pickup (queue_free), so a sound player inside it would stop.
-Then the final M4 test (one open door needs two lit torches) and a short
-cleanup pass. "Done when" for M4 is in roadmap.md.
+M0, M1, M2, M3, M4.1, M4.2, M4.3 and M4.4 done (M4.4: 27.12.2026).
+NEXT: M4.5 greybox corridor (levels/corridor/), the new main hall: two doors
+left, two right, the final door at the far end. The steps for the walls were
+given; ask if they are built. Then doors, torches and a key in the corridor,
+the final M4 test (one open door with two lit torches, one locked door with
+a dark torch), replace the old rooms in main.tscn, short cleanup. Then M5.
 
-CODE STATE (new in M4.3)
+CODE STATE (new in M4.4)
+- door.tscn: child UnlockSound (AudioStreamPlayer3D). unlock() plays it.
+- autoload/sfx.tscn (Sfx, play_pickup()): not used by the key any more, kept
+  for food and notes in M9. Sounds in audio/.
+- interaction_prompt.gd: "[LMB]" for Door, else "[E]".
+- PlayerController, group Movement: walk_speed 1.8, run_speed 3.7,
+  crouch_speed 1.3, acceleration 12. accelerate() uses move_toward to
+  movement_input * max_speed. Idle states: brake(player.acceleration, delta).
+  Running animation: play("player/running", -1, 0.8). Do not change the
+  speeds until the end of M6.
+- On 27.12.2026 (14:33) the speed changes were not on GitHub yet.
+
+CODE STATE (M4.3)
 - interactables/torch/: torch.tscn + torch.gd (class_name Torch extends
   Node3D). Torch > Handle, Flame (MeshInstance3D), OmniLight3D.
 - @export is_lit (setter: save, then _update_look()), @export door: Door.
@@ -25,7 +34,6 @@ CODE STATE (new in M4.3)
   _on_door_unlocked() (is_lit = true). No door -> uses the Is Lit checkbox.
 - door.gd: signal unlocked, sent at the end of unlock().
 - main.tscn: Torches/Torch -> Doors/Door, Torches/Torch2 -> Doors/Door2.
-- On 24.12.2026 (18:32) M4.3 was not on GitHub yet. Check for the commit.
 
 CODE STATE (M4.2)
 - interactables/door_key/: door_key.tscn + door_key.gd (class_name DoorKey
@@ -113,7 +121,7 @@ CODE STATE (M2.6)
 FOLDERS (res://)
 autoload/, player/ (character/, camera/, state_machine/, fear_damage/,
 interaction/), ui/ (hud/, damage_overlay/, interaction_prompt/,
-pages_viewer/, journal/, tutorial_hint/, radial_menu/), levels/ (kitchen/, jump_zone/),
+pages_viewer/, journal/, tutorial_hint/, radial_menu/), levels/ (kitchen/, jump_zone/, corridor/ in M4.5),
 interactables/ (note/, food/, door/, door_key/, torch/), shaders/, audio/, assets/, docs/.
 Rename files only in the Godot FileSystem dock (Windows: use a _tmp name).
 
@@ -121,7 +129,7 @@ DECISIONS
 - Doors: direct manipulation with LMB, scripted, not physics. E does not
   open doors. Ending door may use AnimationPlayer (M7).
 - Keys: picking up a key unlocks its door at once. No inventory step and
-  no "has key" flag. The torch (M4.3) and sound (M4.4) give the feedback.
+  no "has key" flag. The torch and the door sound give the feedback.
 - Torches listen to their door; the door does not know them. Torch is a
   Node3D (no "[E]"). Lighting it with matches comes in M7.
 - Every E object extends Interactable; behavior in _on_interact().
@@ -147,7 +155,6 @@ DECISIONS
   M5, debug prints in M10. After M8 feature freeze: no big refactors.
 
 KNOWN TODO / RISKS
-- The prompt shows "[E]" on a door, but the door uses LMB (fix in M4.4).
 - The door can push the player when it swings into them (watch in M5).
 - M5.5: a door deleted while held leaves is_grabbing_door true.
 - You can eat at 100 HP and waste food ("Ideas for later").
@@ -192,6 +199,11 @@ LEARNING NOTES
 - Learned in the cleanup: f vs f(event) (a Callable is always true).
 
 OPEN QUESTIONS
+- Main hall: what does the Living Room bookshelf block now? (before M6)
+- Main hall: do finished rooms stay open or close? (M5)
+- A key in a room scene and its door in the corridor scene: how to connect
+  them? (M5.5)
+- Prompt image instead of text, like Amnesia: The Bunker (suggested for M9)
 - Main menu / pause menu (decide in M8).
 - Does the Screamer still follow the player after the final door?
 - Which puzzles give +10 HP? (decide in M5)

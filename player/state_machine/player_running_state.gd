@@ -1,13 +1,12 @@
 class_name PlayerRunningState extends PlayerState
 
 static var state_name = "PlayerRunningState"
-static var running_speed: float = 4.5
 
 func get_state_name() -> String:
 	return state_name
 
 func process(_delta: float) -> void:
-	animation_player.play("player/running")
+	animation_player.play("player/running", -1, 0.8)
 
 func physics_process(delta: float) -> void:
 	if player.is_crouching:
@@ -27,5 +26,5 @@ func physics_process(delta: float) -> void:
 		return
 
 	player.drain_stamina(player.run_drain_per_second * delta)
-	player.accelerate(running_speed, delta)
+	player.accelerate(player.run_speed, delta)
 	player.rotate_skin_toward_input(delta)

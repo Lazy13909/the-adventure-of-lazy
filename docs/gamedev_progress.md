@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 24.12.2026
+Updated: 27.12.2026
  
 ## Setup
  
@@ -7,7 +7,7 @@ Updated: 24.12.2026
 - OS: Windows
 - Language: GDScript (tabs for indentation, see .editorconfig)
 - Editor: VS Code
-- GDD: in Project Knowledge (v1.3 + stamina changes below)
+- GDD: in Project Knowledge (v1.4, main hall added 25.12.2026)
 - Roadmap: roadmap.md in Project Knowledge (and docs/ in the repo)
 - Type: 3D only, third-person
 - Repo: github.com/Lazy13909/the-adventure-of-lazy
@@ -19,7 +19,7 @@ Updated: 24.12.2026
 | M1 | Player systems | done (20.11.2026) |
 | M2 | Interaction, notes, journal | done (05.12.2026) |
 | M3 | Food and radial menu | done (17.12.2026) |
-| M4 | Doors, keys, torches | in progress (M4.1, M4.2, M4.3 done) |
+| M4 | Doors, keys, torches | in progress (M4.1-M4.4 done, M4.5 left) |
 | M5 | Entry Hall and Kitchen | todo |
 | M6 | Living Room and the Screamer (vertical slice) | todo |
 | M7 | Bedroom and ending | todo |
@@ -31,7 +31,8 @@ Updated: 24.12.2026
  
 M4: Doors, keys, torches. M4.1 door and M4.2 key done (23.12.2026),
 M4.3 torch done (24.12.2026).
-Next is M4.4 (placeholder sounds, prompt fix for doors).
+M4.4 door sound, prompt fix and movement tuning done (27.12.2026).
+Next is M4.5 (greybox corridor) and the final M4 test.
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
 tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) and M3.4 matches flag (17.12.2026) done.
@@ -242,12 +243,27 @@ M3 cleanup pass done (17.12.2026).
   - door.gd: new signal unlocked, sent at the end of unlock().
   - main.tscn: Torches/Torch (-0.25, 2, 1) -> Doors/Door, and
     Torches/Torch2 (5.5, 2, 1) -> Doors/Door2.
+- M4.4 door sound and prompt fix (27.12.2026, the person reports it works):
+  - door.tscn: new child UnlockSound (AudioStreamPlayer3D, door_unlock.wav).
+    door.gd: unlock_sound.play() in unlock(), before unlocked.emit().
+  - The key has no own sound (decided 24.12.2026: the door sound is enough).
+    autoload/sfx.tscn + sfx.gd (autoload Sfx, play_pickup()) stays for
+    food and notes in M9. Sounds are in audio/ (placeholders, made by code).
+  - interaction_prompt.gd: "[LMB]" for a Door, "[E]" for everything else.
+- Movement tuning (27.12.2026, the person reports it works great):
+  - Bug: long sliding after a sharp turn. accelerate() only added the new
+    direction to the old speed. Now it uses move_toward(target_velocity,
+    acceleration * delta). A 90 degree turn: 3.0 s -> 0.2 s (walking).
+  - PlayerController, group Movement: walk_speed 1.8, run_speed 3.7,
+    crouch_speed 1.3, acceleration 12. The static speeds and stop_force in
+    the state files are removed. Idle states: brake(player.acceleration, delta).
+  - Running animation plays at 0.8 speed (3.7 / 4.6), so the feet do not slide.
 ## In progress
  
-- Nothing. Next is M4.4.
+- M4.5 greybox corridor. Steps for the walls were given on 25.12.2026.
+  Not confirmed yet that the walls are built.
 ## Known bugs
  
-- The prompt shows "[E]" on a door, but the door uses LMB. Fix in M4.4.
 - The door can push the player when it swings into them. Watch it in M5.
 - Future risk (M5.5): if a door is deleted while it is held,
   GameState.is_grabbing_door stays true and the camera stays locked.
@@ -351,6 +367,13 @@ M3 cleanup pass done (17.12.2026).
     to read, or a new feature does not fit the current structure.
   - Big structure change: M5.5 (one scene per room). After M8 (feature
     freeze): bug fixes only, no big refactors.
+- Main hall (25.12.2026): a straight corridor, two doors left, two right,
+  the final door at the far end. The ending moves there from the Bedroom.
+  Suggested doors: Entry Hall + Living Room left, Kitchen + Bedroom right.
+- Sounds (24.12.2026): a sound lives on a node that stays. A deleted object
+  uses the autoload Sfx. A parent calls play() on its own child directly.
+- Movement speeds (27.12.2026): do not change them until the end of M6.
+  If a speed changes, change the animation speed too.
 ## Open questions
  
 1. Main menu / pause menu: decide in M8.
@@ -390,6 +413,10 @@ M3 cleanup pass done (17.12.2026).
   (declare, connect, emit), one object listens to another, emission,
   OmniLight3D. Explained in detail on request; the check questions are
   not answered yet, so understanding is not confirmed.
+- Used in M4.4: AudioStreamPlayer3D vs AudioStreamPlayer, autoload scene vs
+  script, speed vs acceleration, move_toward with a target velocity,
+  custom_speed in AnimationPlayer.play(). CSG Operation (Union, Subtraction,
+  Intersection) was explained for the corridor.
 - Seen in M4.1: AnimatableBody3D, origin as hinge, super._ready(), direct
   manipulation, velocity + friction, move_toward, Euler, global_basis,
   Quaternion (idea only), "is" for type checks.
@@ -433,14 +460,22 @@ M3 cleanup pass done (17.12.2026).
   25. You want two torches beside Door2. What do you do? New code?
   26. M4.4 sound on unlock: what changes, the signal line, the emit() line,
       or only the list of listeners?
+  27. unlock() is called two times on one door. How many sounds, and why?
+  28. Why must the autoload be sfx.tscn and not only sfx.gd?
+  29. What goes wrong in the prompt without the else: part?
+  30. A hole is 2.2 m high, at Y = -0.5 in a wall with its center at Y = 1.5.
+      How high is the top of the hole above the floor?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M4.4: placeholder sounds for the door and the key, and the prompt fix
-(the prompt shows "[E]" on a door, but the door uses LMB).
-Start with check question 26: the sound can listen to the door's signal
-unlocked, like the torch. The key is deleted with queue_free(), so a sound
-player inside the key would stop at once. Plan where the sound lives.
-Then the final M4 test ("Done when" in roadmap.md: one open door needs two
-lit torches) and a short cleanup pass.
+M4.5: greybox corridor (levels/corridor/corridor.tscn).
+1. Walls: Floor, WallLeft, WallRight, WallStart, WallEnd (CSGBox3D, Use
+   Collision on) with door holes (child CSGBox3D, Operation = Subtraction).
+   Ask the person if the walls are built.
+2. Add five doors, torches and a key in the corridor. Use scale 1 for the
+   doors (the old ones are scaled 1.235). The hinge is the door's origin.
+3. Final M4 test: one open door has two lit torches, one locked door has a
+   dark torch and opens only with its key.
+4. Replace the old test rooms in main.tscn, then a short cleanup pass.
+Then M4 is complete and M5 starts.

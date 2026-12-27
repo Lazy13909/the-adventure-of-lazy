@@ -2,7 +2,7 @@
 
 ### Game Design Document & Narrative Bible
 
-**Version:** 1.3 (revised 19.10.2026) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.8 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
+**Version:** 1.4 (revised 25.12.2026) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.8 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
 
 ## Table of Contents
 
@@ -109,7 +109,7 @@ Each room is a self-contained loop of exploration and problem-solving that gates
 
 ### 4.1 Setting
 
-An abandoned house, isolated and in unnaturally good condition for how long it appears to have been empty. Four rooms, connected in a strictly linear sequence: **Entry Hall → Kitchen → Living Room → Bedroom.** There is no open-world exploration and no backtracking between rooms once a door is unlocked and passed.
+An abandoned house, isolated and in unnaturally good condition for how long it appears to have been empty. Four rooms open from one straight corridor: two doors on the left and two on the right. The **final door** is at the far end of the corridor, so the player sees the goal from the start. The order is still strictly linear: **Entry Hall → Kitchen → Living Room → Bedroom → final door.** Locked doors and unlit torches keep this order. There is no open-world exploration, and the player never needs to go back into a finished room.
 
 ### 4.2 Navigation Cue
 
@@ -157,8 +157,8 @@ An abandoned house, isolated and in unnaturally good condition for how long it a
   2. Once the matches are found, a **candle** on the desk becomes noticeable the same way — it also catches a faint highlight the player learns to look for.
   3. Lighting the candle reveals enough of the room to find a wall torch, which the player then lights, fully illuminating the Bedroom.
 - **Reward:** With the room lit, the player finds **Key #3** hidden under the mattress.
-- **Final Note (#4):** Appears on the door once the candle is lit. It is the most emotionally direct note in the game (full text in [Section 18](#lc66ly758bly)) and ends with a direct message: the door is the only way out, do not wait, because if you stay still it never leaves you.
-- **The Ending:** After the player reads Note #4, an unsettling ambient cue begins. Key #3 unlocks the final door. The player opens it by about 35 degrees. Beyond it there is only white, held for 3–5 seconds. Then the camera turns 180 degrees, and the player looks back at the Bedroom, which is now in complete disarray. Within 10 seconds, the screen fades to black and after the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
+- **Final Note (#4):** Appears on the final door, at the far end of the corridor, once the candle is lit. It is the most emotionally direct note in the game (full text in [Section 18](#lc66ly758bly)) and ends with a direct message: the door is the only way out, do not wait, because if you stay still it never leaves you.
+- **The Ending:** After the player reads Note #4, an unsettling ambient cue begins. Key #3 unlocks the final door. The player opens it by about 35 degrees. Beyond it there is only white, held for 3–5 seconds. Then the camera turns 180 degrees, and the player looks back down the corridor, which is now in complete disarray. Within 10 seconds, the screen fades to black and after the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
 
 There is no second key and no choice. Opening the door is the step itself: to face fear, paranoia, and the voices in his head, the player must leave isolation, even when it hurts. One small step changes everything (the butterfly effect). The player’s past (the Screamer) leaves the house together with them. If the game is well received, the story continues from this point; otherwise this is the final ending.
 
@@ -226,7 +226,7 @@ The Screamer's single scripted appearance is triggered when the player pushes th
 
 ### 8.2 Win Condition
 
-The player reaches the Bedroom, finds Key #3, and reads the final note. The player opens the final door by about 35 degrees. Only white is visible for 3–5 seconds. Then the camera turns 180 degrees to show the Bedroom in complete disarray. Within 10 seconds, the screen fades to black and After the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
+The player reaches the Bedroom, finds Key #3, returns to the corridor, and reads the final note on the final door. The player opens the final door by about 35 degrees. Only white is visible for 3–5 seconds. Then the camera turns 180 degrees to show the corridor in complete disarray. Within 10 seconds, the screen fades to black and After the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
 
 ### 8.3 Lose Condition
 
@@ -380,7 +380,7 @@ The breathing sound — it's not the house. I've stopped pretending.
 
 It gets louder when I'm doing nothing. When I'm just sitting with my thoughts. Like it's reacting to me. Like it's been waiting for me to finally stop moving.
 
-### Note #4 — Bedroom (revealed on the door after the candle is lit; final note)
+### Note #4 — Corridor (revealed on the final door after the candle is lit; final note)
 
 **Tone:** The most emotionally raw. Written for whoever comes next. This is the last thing he wrote.
 

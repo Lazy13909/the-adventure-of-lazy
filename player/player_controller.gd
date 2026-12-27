@@ -7,8 +7,12 @@ signal crouch_changed(crouching: bool)
 
 @export var max_health: float = 100.0
 
+@export_group("Movement")
+@export var walk_speed: float = 1.8
+@export var run_speed: float = 3.7
+@export var crouch_speed: float = 1.3
 ## How fast the player changes speed and direction.
-@export var acceleration: float = 5.0
+@export var acceleration: float = 12.0
 
 var health: float = 100.0:
 	set(value):
