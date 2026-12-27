@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://c1iucfs7hxfu2"]
 
+[ext_resource type="PackedScene" uid="uid://c4dkexclw3ee8" path="res://interactables/door/door.tscn" id="1_jev4m"]
+[ext_resource type="PackedScene" uid="uid://b5r61w55mpqvs" path="res://interactables/torch/torch.tscn" id="2_bvxfq"]
+[ext_resource type="PackedScene" uid="uid://dad2sghrmb83r" path="res://interactables/door_key/door_key.tscn" id="3_u0yt8"]
+
 [node name="Corridor" type="Node3D" unique_id=164347374]
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=1713929670]
@@ -15,12 +19,12 @@ size = Vector3(0.2, 3, 14)
 [node name="HoleNear" type="CSGBox3D" parent="WallLeft" unique_id=1236346912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -3)
 operation = 2
-size = Vector3(1, 2.2, 1)
+size = Vector3(0.5, 2.2, 1)
 
 [node name="HoleFar" type="CSGBox3D" parent="WallLeft" unique_id=1799364651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 3)
 operation = 2
-size = Vector3(1, 2.2, 1)
+size = Vector3(0.5, 2.2, 1)
 
 [node name="WallRight" type="CSGBox3D" parent="." unique_id=769216333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.5, 0)
@@ -30,12 +34,12 @@ size = Vector3(0.2, 3, 14)
 [node name="HoleNear" type="CSGBox3D" parent="WallRight" unique_id=335433849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -3)
 operation = 2
-size = Vector3(1, 2.2, 1)
+size = Vector3(0.5, 2.2, 1)
 
 [node name="HoleFar" type="CSGBox3D" parent="WallRight" unique_id=1574036070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 3)
 operation = 2
-size = Vector3(1, 2.2, 1)
+size = Vector3(0.5, 2.2, 1)
 
 [node name="WallStart" type="CSGBox3D" parent="." unique_id=441356503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7.1)
@@ -50,4 +54,43 @@ size = Vector3(3.4, 3, 0.2)
 [node name="HoleFinal" type="CSGBox3D" parent="WallEnd" unique_id=1022623104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 operation = 2
-size = Vector3(1, 2.2, 1)
+size = Vector3(1, 2.2, 0.5)
+
+[node name="Doors" type="Node3D" parent="." unique_id=957817134]
+
+[node name="EntryHallDoor" parent="Doors" unique_id=1135616496 instance=ExtResource("1_jev4m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 1.05, -3.5)
+is_locked = true
+
+[node name="LivingRoomDoor" parent="Doors" unique_id=661235016 instance=ExtResource("1_jev4m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 1.05, 2.5)
+is_locked = true
+
+[node name="KitchenDoor" parent="Doors" unique_id=927530352 instance=ExtResource("1_jev4m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 1.05, -2.5)
+
+[node name="BedroomDoor" parent="Doors" unique_id=2109881490 instance=ExtResource("1_jev4m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 1.05, 3.5)
+is_locked = true
+
+[node name="FinalDoor" parent="Doors" unique_id=936995966 instance=ExtResource("1_jev4m")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 1.05, 7.1)
+is_locked = true
+
+[node name="Torches" type="Node3D" parent="." unique_id=2097801016]
+
+[node name="KitchenTorch1" parent="Torches" unique_id=282179443 node_paths=PackedStringArray("door") instance=ExtResource("2_bvxfq")]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, -1.4, 1.7, -2.2)
+door = NodePath("../../Doors/KitchenDoor")
+
+[node name="KitchenTorch2" parent="Torches" unique_id=1114091763 node_paths=PackedStringArray("door") instance=ExtResource("2_bvxfq")]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, -1.4, 1.7, -3.8)
+door = NodePath("../../Doors/KitchenDoor")
+
+[node name="LivingRoomTorch" parent="Torches" unique_id=182888200 node_paths=PackedStringArray("door") instance=ExtResource("2_bvxfq")]
+transform = Transform3D(0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0, 1, 1.4, 1.7, 2.2)
+door = NodePath("../../Doors/LivingRoomDoor")
+
+[node name="LivingRoomKey" parent="." unique_id=348677274 node_paths=PackedStringArray("door") instance=ExtResource("3_u0yt8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.1, 6)
+door = NodePath("../Doors/LivingRoomDoor")

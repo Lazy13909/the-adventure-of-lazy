@@ -32,8 +32,7 @@ func _ready() -> void:
 
 
 func _on_interact() -> void:
-	if is_locked:
-		print("Door is locked")
+	pass
 
 func unlock() -> void:
 	if not is_locked:
