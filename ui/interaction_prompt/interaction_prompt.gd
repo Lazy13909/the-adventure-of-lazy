@@ -14,3 +14,7 @@ func _ready() -> void:
 
 func _on_target_changed(target: Node3D) -> void:
 	label.visible = target != null
+	if target is Door:
+		label.text = "[LMB]"
+	else:
+		label.text = "[E]"

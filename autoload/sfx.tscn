@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://jkft4eu2p84k"]
+
+[ext_resource type="AudioStream" uid="uid://dd1h2civy61l1" path="res://audio/key_pickup.wav" id="1_1f7ah"]
+[ext_resource type="Script" uid="uid://v8x67vibn261" path="res://autoload/sfx.gd" id="1_bgjbw"]
+
+[node name="Sfx" type="Node" unique_id=940848086]
+script = ExtResource("1_bgjbw")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1494057659]
+stream = ExtResource("1_1f7ah")

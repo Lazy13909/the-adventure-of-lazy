@@ -7,6 +7,9 @@ signal crouch_changed(crouching: bool)
 
 @export var max_health: float = 100.0
 
+## How fast the player changes speed and direction.
+@export var acceleration: float = 5.0
+
 var health: float = 100.0:
 	set(value):
 		var new_value: float = clampf(value, 0.0, max_health)
@@ -138,8 +141,8 @@ func apply_horizontal_velocity() -> void:
 	velocity.z = vel_2d.y
 
 func accelerate(max_speed: float, delta: float) -> void:
-	vel_2d += movement_input * max_speed * delta
-	vel_2d = vel_2d.limit_length(max_speed)
+	var target_velocity: Vector2 = movement_input * max_speed
+	vel_2d = vel_2d.move_toward(target_velocity, acceleration * delta)
 	apply_horizontal_velocity()
 
 func brake(stop_speed: float, delta: float) -> void:

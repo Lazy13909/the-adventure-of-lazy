@@ -186,7 +186,7 @@ transform = Transform3D(-5.398357e-08, 0, 1.235, 0, 1.2350001, 0, -1.2350001, 0,
 is_locked = true
 
 [node name="DoorKey" parent="." unique_id=348677274 node_paths=PackedStringArray("door") instance=ExtResource("16_21ko3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.2, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2984917, 0.2, 1.5)
 door = NodePath("../Doors/Door2")
 
 [node name="Torches" type="Node" parent="." unique_id=1283748278]

@@ -23,6 +23,7 @@ var _grabber: Node3D = null
 var _closed_rotation_y: float = 0.0
 var _closed_forward: Vector3 = Vector3.ZERO
 
+@onready var unlock_sound: AudioStreamPlayer3D = $UnlockSound
 
 func _ready() -> void:
 	super._ready()
@@ -39,6 +40,7 @@ func unlock() -> void:
 		return
 	is_locked = false
 	print("Door unlocked: ", name)
+	unlock_sound.play()
 	unlocked.emit()
 
 func start_grab(grabber: Node3D) -> void:
