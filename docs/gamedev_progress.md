@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 27.12.2026
+Updated: 28.12.2026
  
 ## Setup
  
@@ -275,14 +275,9 @@ M3 cleanup pass done (17.12.2026).
     Without it, the parent version prints "Interacted with: ...".
 ## In progress
  
-- Short M4 cleanup: steps given on 27.12.2026, not confirmed yet. Comment in
-  door.gd, old comment in pages_viewer.gd, and the folder player/Character
-  that is in git twice (see Known bugs).
+- Nothing. The M4 cleanup is done and on GitHub (28.12.2026). M5.1 is next.
 ## Known bugs
  
-- git has the character folder two times: player/Character and
-  player/character (34 files each). Only the small-letter one is used. On
-  Windows they are one folder. Fix: git rm -r --cached player/Character.
 - No floor outside the corridor doors yet (the rooms come in M5).
 - Low objects (lower than about 1 m) can be reached only while crouching:
   the ray is 2.2 m and starts at the camera, behind the player (measured in
@@ -495,6 +490,6 @@ M3 cleanup pass done (17.12.2026).
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M5.1 Entry Hall (first room of M5), after the M4 cleanup is confirmed.
+M5.1 Entry Hall (first room of M5).
 Decide first: how a room scene connects to the corridor (floor, key and door
 in different scenes, see M5.5), and if finished rooms stay open or close.

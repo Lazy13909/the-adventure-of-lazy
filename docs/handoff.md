@@ -1,15 +1,14 @@
-HANDOFF: The Adventure of Lazy (27.12.2026)
+HANDOFF: The Adventure of Lazy (28.12.2026)
 Godot 4.8, GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.4, roadmap.md and gamedev_progress.md (27.12.2026, after M4) are in
+GDD 1.4, roadmap.md and gamedev_progress.md (28.12.2026, after M4) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
 
 STATUS
 M0, M1, M2, M3 and M4 done (M4: 27.12.2026, final test passed).
-The short M4 cleanup was given; ask if it is done (comments, and the double
-git folder player/Character: git rm -r --cached player/Character).
+The M4 cleanup is done and on GitHub (28.12.2026, commit 03b3dc7).
 NEXT: M5.1 Entry Hall. Decide first how room scenes connect to the corridor.
 
 CODE STATE (M4.5)
