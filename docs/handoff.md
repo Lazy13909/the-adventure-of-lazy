@@ -1,20 +1,28 @@
 HANDOFF: The Adventure of Lazy (27.12.2026)
 Godot 4.8, GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.4, roadmap.md and gamedev_progress.md (27.12.2026, after M4.4) are in
+GDD 1.4, roadmap.md and gamedev_progress.md (27.12.2026, after M4) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
 
 STATUS
-M0, M1, M2, M3, M4.1, M4.2, M4.3 and M4.4 done (M4.4: 27.12.2026).
-NEXT: M4.5 greybox corridor (levels/corridor/), the new main hall: two doors
-left, two right, the final door at the far end. The steps for the walls were
-given; ask if they are built. Then doors, torches and a key in the corridor,
-the final M4 test (one open door with two lit torches, one locked door with
-a dark torch), replace the old rooms in main.tscn, short cleanup. Then M5.
+M0, M1, M2, M3 and M4 done (M4: 27.12.2026, final test passed).
+The short M4 cleanup was given; ask if it is done (comments, and the double
+git folder player/Character: git rm -r --cached player/Character).
+NEXT: M5.1 Entry Hall. Decide first how room scenes connect to the corridor.
 
-CODE STATE (new in M4.4)
+CODE STATE (M4.5)
+- levels/corridor/corridor.tscn, in main.tscn at (0, 0, 0): CSG floor and walls
+  with holes, Doors (Node3D) > EntryHallDoor, LivingRoomDoor (left, +X),
+  KitchenDoor, BedroomDoor (right, -X), FinalDoor (+Z end). Only KitchenDoor
+  is open. Torches (Node3D) > KitchenTorch1, KitchenTorch2, LivingRoomTorch.
+  LivingRoomKey opens LivingRoomDoor. No floor outside the doors yet.
+- main.tscn: only player, UI, light, corridor. Old rooms with notes, food, fear
+  trigger, jump zone: levels/test_level.tscn (run with F6).
+- door.gd: _on_interact() is pass. E does nothing on doors, only LMB.
+
+CODE STATE (M4.4)
 - door.tscn: child UnlockSound (AudioStreamPlayer3D). unlock() plays it.
 - autoload/sfx.tscn (Sfx, play_pickup()): not used by the key any more, kept
   for food and notes in M9. Sounds in audio/.
@@ -24,7 +32,7 @@ CODE STATE (new in M4.4)
   movement_input * max_speed. Idle states: brake(player.acceleration, delta).
   Running animation: play("player/running", -1, 0.8). Do not change the
   speeds until the end of M6.
-- On 27.12.2026 (14:33) the speed changes were not on GitHub yet.
+- The speed changes and the corridor walls are on GitHub (27.12.2026).
 
 CODE STATE (M4.3)
 - interactables/torch/: torch.tscn + torch.gd (class_name Torch extends
@@ -121,7 +129,7 @@ CODE STATE (M2.6)
 FOLDERS (res://)
 autoload/, player/ (character/, camera/, state_machine/, fear_damage/,
 interaction/), ui/ (hud/, damage_overlay/, interaction_prompt/,
-pages_viewer/, journal/, tutorial_hint/, radial_menu/), levels/ (kitchen/, jump_zone/, corridor/ in M4.5),
+pages_viewer/, journal/, tutorial_hint/, radial_menu/), levels/ (kitchen/, jump_zone/, corridor/, main.tscn, test_level.tscn),
 interactables/ (note/, food/, door/, door_key/, torch/), shaders/, audio/, assets/, docs/.
 Rename files only in the Godot FileSystem dock (Windows: use a _tmp name).
 
@@ -155,6 +163,8 @@ DECISIONS
   M5, debug prints in M10. After M8 feature freeze: no big refactors.
 
 KNOWN TODO / RISKS
+- Low objects (under about 1 m) need crouching: the ray (2.2 m) starts at
+  the camera behind the player. Decide in M5.
 - The door can push the player when it swings into them (watch in M5).
 - M5.5: a door deleted while held leaves is_grabbing_door true.
 - You can eat at 100 HP and waste food ("Ideas for later").

@@ -24,7 +24,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 | M1 | Player systems | M | [x] |
 | M2 | Interaction, notes, journal | M | [x] |
 | M3 | Food and radial menu | M | [x] |
-| M4 | Doors, keys, torches | M | [~] |
+| M4 | Doors, keys, torches | M | [x] |
 | M5 | Entry Hall and Kitchen | L | [ ] |
 | M6 | Living Room and the Screamer | L | [ ] |
 | M7 | Bedroom and ending | L | [ ] |
@@ -113,7 +113,9 @@ Done 17.12.2026 (incl. cleanup pass).
  
 ---
  
-## M4: Doors, keys, torches `[~]`
+## M4: Doors, keys, torches `[x]`
+
+Done 27.12.2026.
  
 **Goal:** the navigation language of the game works.
 **Depends on:** M2.
@@ -123,7 +125,7 @@ Done 17.12.2026 (incl. cleanup pass).
 - `[x]` **M4.2 Key pickup and use.** Done 23.12.2026. `interactables/door_key/`. Picking up the key unlocks its door at once. No inventory slot.
 - `[x]` **M4.3 Torch.** Done 24.12.2026. `interactables/torch/`. Lit or unlit look (light and flame). A lit torch beside a door means "you can go here". The door sends the signal `unlocked`, and its torch lights up.
 - `[x]` **M4.4 Placeholders.** Done 27.12.2026. Door unlock sound (the key has no own sound), "[LMB]" prompt on doors. Also fixed: sliding on sharp turns, new movement speeds.
-- `[ ]` **M4.5 Greybox corridor** (`levels/corridor/`, decided 25.12.2026). Two doors left, two right, the final door at the far end. Used for the final M4 test. It replaces the old test rooms in Main.
+- `[x]` **M4.5 Greybox corridor** (`levels/corridor/`). Done 27.12.2026. Two doors left, two right, the final door at the far end. Used for the final M4 test. It replaces the old test rooms in Main.
 **Done when:** a test room has a locked door and a key somewhere else. The door opens only with the key. Two lit torches mark an open door. An unlit torch is dark.
  
 **Risks:** door collision and animation; too many lights hurting performance.
@@ -273,6 +275,8 @@ Combat, multiple enemy types, voice acting, branching story, mid-room saves, phy
 6. The main hall: do finished rooms stay open or close? Decide in M5.
 7. A key in a room scene cannot be assigned to a door in the corridor scene in the Inspector unless both are visible in Main. Solve in M5.5.
 8. M7.2 says "note #3 under the bed". GDD says Note #3 is in the Living Room, Key #3 is under the mattress, and Note #4 appears on the door after the candle is lit. Fix M7.2 before M7.
+9. Low objects (under about 1 m) can be reached only while crouching. Decide in M5: tables, or a longer ray.
+10. There is no floor outside the corridor doors yet. The rooms in M5 add it.
 ## Ideas for later
 
 (write new ideas here, not into the current milestone)

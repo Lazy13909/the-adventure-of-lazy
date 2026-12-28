@@ -6,7 +6,7 @@ class_name PagesViewer extends CanvasLayer
 func _ready() -> void:
 	add_to_group("blocking_ui")
 	visible = false
-	# For testing only. In M2.5 the journal will call open_note().
+	# Open the note at once when the player picks it up.
 	GameState.note_collected.connect(_on_note_collected)
 
 func open_note(note: NoteData) -> void:

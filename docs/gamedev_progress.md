@@ -19,7 +19,7 @@ Updated: 27.12.2026
 | M1 | Player systems | done (20.11.2026) |
 | M2 | Interaction, notes, journal | done (05.12.2026) |
 | M3 | Food and radial menu | done (17.12.2026) |
-| M4 | Doors, keys, torches | in progress (M4.1-M4.4 done, M4.5 left) |
+| M4 | Doors, keys, torches | done (27.12.2026) |
 | M5 | Entry Hall and Kitchen | todo |
 | M6 | Living Room and the Screamer (vertical slice) | todo |
 | M7 | Bedroom and ending | todo |
@@ -29,10 +29,8 @@ Updated: 27.12.2026
  
 ## Current milestone
  
-M4: Doors, keys, torches. M4.1 door and M4.2 key done (23.12.2026),
-M4.3 torch done (24.12.2026).
-M4.4 door sound, prompt fix and movement tuning done (27.12.2026).
-Next is M4.5 (greybox corridor) and the final M4 test.
+M5: Entry Hall and Kitchen (not started). Next is M5.1.
+M4 done (27.12.2026): door, key, torch, sounds, greybox corridor.
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
 tutorial hint (06.12.2026) and M3.3 radial menu (17.12.2026) and M3.4 matches flag (17.12.2026) done.
@@ -258,12 +256,37 @@ M3 cleanup pass done (17.12.2026).
     crouch_speed 1.3, acceleration 12. The static speeds and stop_force in
     the state files are removed. Idle states: brake(player.acceleration, delta).
   - Running animation plays at 0.8 speed (3.7 / 4.6), so the feet do not slide.
+- M4.5 greybox corridor and final M4 test (27.12.2026, the person reports it
+  works). M4 is complete.
+  - levels/corridor/corridor.tscn (at 0, 0, 0 in main.tscn): Corridor (Node3D) >
+    Floor, WallLeft (+X), WallRight (-X), WallStart (-Z), WallEnd (+Z) (CSGBox3D
+    with Use Collision; door holes are child boxes with Subtraction),
+    Doors (Node3D), Torches (Node3D), LivingRoomKey.
+  - Doors, scale 1, they open out of the corridor: EntryHallDoor (near left),
+    LivingRoomDoor (far left), KitchenDoor (near right, the only open one),
+    BedroomDoor (far right), FinalDoor (far end).
+  - KitchenTorch1 and KitchenTorch2 -> KitchenDoor, LivingRoomTorch and
+    LivingRoomKey -> LivingRoomDoor.
+  - The parents Doors and Torches must be Node3D: a plain Node breaks the
+    position chain, and the children do not move with the corridor.
+  - main.tscn has only the player, UI, light and corridor. The old rooms with
+    notes, food, fear trigger and jump zone are in levels/test_level.tscn (F6).
+  - door.gd: _on_interact() is empty (pass), so E does nothing on a door.
+    Without it, the parent version prints "Interacted with: ...".
 ## In progress
  
-- M4.5 greybox corridor. Steps for the walls were given on 25.12.2026.
-  Not confirmed yet that the walls are built.
+- Short M4 cleanup: steps given on 27.12.2026, not confirmed yet. Comment in
+  door.gd, old comment in pages_viewer.gd, and the folder player/Character
+  that is in git twice (see Known bugs).
 ## Known bugs
  
+- git has the character folder two times: player/Character and
+  player/character (34 files each). Only the small-letter one is used. On
+  Windows they are one folder. Fix: git rm -r --cached player/Character.
+- No floor outside the corridor doors yet (the rooms come in M5).
+- Low objects (lower than about 1 m) can be reached only while crouching:
+  the ray is 2.2 m and starts at the camera, behind the player (measured in
+  a copy, 27.12.2026). Decide in M5 if it is OK (longer ray, or tables).
 - The door can push the player when it swings into them. Watch it in M5.
 - Future risk (M5.5): if a door is deleted while it is held,
   GameState.is_grabbing_door stays true and the camera stays locked.
@@ -417,6 +440,9 @@ M3 cleanup pass done (17.12.2026).
   script, speed vs acceleration, move_toward with a target velocity,
   custom_speed in AnimationPlayer.play(). CSG Operation (Union, Subtraction,
   Intersection) was explained for the corridor.
+- Used in M4.5: CSG holes (depth, width and height on different axes), hinge
+  position from the hole edges, Node vs Node3D as a parent, an empty override
+  with pass, why a parent class should not know its child classes.
 - Seen in M4.1: AnimatableBody3D, origin as hinge, super._ready(), direct
   manipulation, velocity + friction, move_toward, Euler, global_basis,
   Quaternion (idea only), "is" for type checks.
@@ -469,13 +495,6 @@ M3 cleanup pass done (17.12.2026).
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
  
-M4.5: greybox corridor (levels/corridor/corridor.tscn).
-1. Walls: Floor, WallLeft, WallRight, WallStart, WallEnd (CSGBox3D, Use
-   Collision on) with door holes (child CSGBox3D, Operation = Subtraction).
-   Ask the person if the walls are built.
-2. Add five doors, torches and a key in the corridor. Use scale 1 for the
-   doors (the old ones are scaled 1.235). The hinge is the door's origin.
-3. Final M4 test: one open door has two lit torches, one locked door has a
-   dark torch and opens only with its key.
-4. Replace the old test rooms in main.tscn, then a short cleanup pass.
-Then M4 is complete and M5 starts.
+M5.1 Entry Hall (first room of M5), after the M4 cleanup is confirmed.
+Decide first: how a room scene connects to the corridor (floor, key and door
+in different scenes, see M5.5), and if finished rooms stay open or close.

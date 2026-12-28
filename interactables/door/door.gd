@@ -31,6 +31,7 @@ func _ready() -> void:
 	_closed_forward = global_basis.z
 
 
+## E does nothing on a door. Doors use LMB: see start_grab().
 func _on_interact() -> void:
 	pass
 
