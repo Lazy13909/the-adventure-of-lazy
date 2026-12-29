@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 28.12.2026
+Updated: 29.12.2026
  
 ## Setup
  
@@ -7,7 +7,7 @@ Updated: 28.12.2026
 - OS: Windows
 - Language: GDScript (tabs for indentation, see .editorconfig)
 - Editor: VS Code
-- GDD: in Project Knowledge (v1.4, main hall added 25.12.2026)
+- GDD: in Project Knowledge (v1.5, new key system added 28.12.2026)
 - Roadmap: roadmap.md in Project Knowledge (and docs/ in the repo)
 - Type: 3D only, third-person
 - Repo: github.com/Lazy13909/the-adventure-of-lazy
@@ -20,7 +20,7 @@ Updated: 28.12.2026
 | M2 | Interaction, notes, journal | done (05.12.2026) |
 | M3 | Food and radial menu | done (17.12.2026) |
 | M4 | Doors, keys, torches | done (27.12.2026) |
-| M5 | Entry Hall and Kitchen | todo |
+| M5 | Entry Hall and Kitchen | in progress |
 | M6 | Living Room and the Screamer (vertical slice) | todo |
 | M7 | Bedroom and ending | todo |
 | M8 | Saves, lose condition, full run (MVP), then feature freeze | todo |
@@ -29,7 +29,7 @@ Updated: 28.12.2026
  
 ## Current milestone
  
-M5: Entry Hall and Kitchen (not started). Next is M5.1.
+M5: Entry Hall and Kitchen (in progress). M5.1a and M5.1b done, next is M5.1c (key cell).
 M4 done (27.12.2026): door, key, torch, sounds, greybox corridor.
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
@@ -273,9 +273,18 @@ M3 cleanup pass done (17.12.2026).
     notes, food, fear trigger and jump zone are in levels/test_level.tscn (F6).
   - door.gd: _on_interact() is empty (pass), so E does nothing on a door.
     Without it, the parent version prints "Interacted with: ...".
+- M5.1a empty Entry Hall (28.12.2026, the person reports it works):
+  levels/entry_hall/entry_hall.tscn, in Main at (1.7, 0, -3). The origin is on
+  the floor in the middle of the doorway. The corridor wall is the 4th wall.
+  All five corridor doors are locked. EntryHallKey opens EntryHallDoor.
+- M5.1b carry the key (29.12.2026, the person reports it is finished):
+  - Goal: pickup saves the key id in GameState.held_key. LMB on the door with
+    the same key_id unlocks it. Replaces "pickup unlocks the door at once".
+  - Code not reviewed yet (not on GitHub on 29.12.2026). Add the real names
+    and details here after a push.
 ## In progress
- 
-- Nothing. The M4 cleanup is done and on GitHub (28.12.2026). M5.1 is next.
+
+- Nothing. Next: M5.1c, the Key cell in the radial menu.
 ## Known bugs
  
 - No floor outside the corridor doors yet (the rooms come in M5).
@@ -357,12 +366,18 @@ M3 cleanup pass done (17.12.2026).
   may be scripted in M7 with AnimationPlayer.
 - Keys (23.12.2026): picking up a key unlocks its door at once (no inventory,
   no "has key" flag). The key calls unlock() on the door. Class name DoorKey.
+- New key system (28.12.2026, replaces "unlocks at once"; GDD 4.2): the game
+  starts in the corridor, all doors locked, 5 keys. Pick up -> choose in the
+  radial menu -> key in the right hand + icon -> LMB on the door -> torches
+  light. Unlocked doors stay open. A lit torch = "unlocked", not "go here".
 - Torches (24.12.2026): the door does not know its torches. It sends the
   signal unlocked, and each torch listens to its own door. A torch reads
   door.is_locked at the start, because an open door never sends the signal.
   Torch is a Node3D, not an Interactable, so it shows no "[E]". In M7 the
   player lights a torch with matches; decide then how to add E.
   Do not put a torch inside a Door node (it would swing with the door).
+- A key and its door share a key_id (28.12.2026), so they can be in
+  different scenes. Finished rooms stay open until the end of the game.
 - Pausing (M2.6): no get_tree().paused (it would stop audio). Each system
   checks the shared function; timers use Timer.paused, not stop().
 - Journal is Layer 9, viewer Layer 10 (viewer always on top).
@@ -489,7 +504,7 @@ M3 cleanup pass done (17.12.2026).
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
- 
-M5.1 Entry Hall (first room of M5).
-Decide first: how a room scene connects to the corridor (floor, key and door
-in different scenes, see M5.5), and if finished rooms stay open or close.
+
+M5.1c: Key cell in the radial menu (GDD 4.2 and 9). Choosing it takes the
+carried key in hand.
+Before that: commit and push M5.1b.

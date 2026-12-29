@@ -1,11 +1,11 @@
 class_name DoorKey extends Interactable
-## A key. E picks it up and unlocks its door at once.
+## A key. E picks it up. The player then uses it on the door with the same id.
 
-@export var door: Door
+@export var key_id: StringName
 
 func _on_interact() -> void:
-	if door == null:
-		push_warning("Key has no door: " + name)
+	if key_id.is_empty():
+		push_warning("Key has no key_id: " + name)
 		return
-	door.unlock()
+	GameState.held_key = key_id
 	queue_free()

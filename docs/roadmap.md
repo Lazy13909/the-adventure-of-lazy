@@ -1,7 +1,7 @@
 # Roadmap: The Adventure of Lazy
  
-**Updated:** 27.12.2026
-**Based on:** GDD 1.4 (Section 14, original week plan) and all decisions up to 20.11.2026.
+**Updated:** 29.12.2026
+**Based on:** GDD 1.5 (Section 14, original week plan) and all decisions up to 20.11.2026.
 **Rule:** this file is the working plan. GDD Section 14 is only the first estimate. If they differ, this file wins.
  
 ## How we use this plan
@@ -25,7 +25,7 @@ Size is a rough guess at about 4 hours per day: S = 2-3 days, M = about 1 week, 
 | M2 | Interaction, notes, journal | M | [x] |
 | M3 | Food and radial menu | M | [x] |
 | M4 | Doors, keys, torches | M | [x] |
-| M5 | Entry Hall and Kitchen | L | [ ] |
+| M5 | Entry Hall and Kitchen | L | [~] |
 | M6 | Living Room and the Screamer | L | [ ] |
 | M7 | Bedroom and ending | L | [ ] |
 | M8 | Saves, lose condition, full run | L | [ ] |
@@ -134,18 +134,24 @@ Done 27.12.2026.
  
 ---
  
-## M5: Entry Hall and Kitchen `[ ]`
+## M5: Entry Hall and Kitchen `[~]`
  
 **Goal:** the first two rooms are playable, including the Kitchen puzzle.
 **Depends on:** M2, M3, M4.
  
 **Tasks**
-- `[ ]` **M5.1 Entry Hall.** Player spawn, Note #1 on a table, one food, two lit torches at the Kitchen door. No fear damage. A one-time Space hint, like the food prompt.
+- `[~]` **M5.1 Entry Hall and the new key system** (GDD 1.5, Section 4.2). The game starts in the corridor, all doors locked.
+  - `[x]` **M5.1a Empty room** (`levels/entry_hall/`), placed in Main at (1.7, 0, -3). Done 28.12.2026.
+  - `[x]` **M5.1b Carry the key.** Pickup saves the key id in `GameState.held_key`. LMB on the door with the same id unlocks it. Done 29.12.2026.
+  - `[ ]` **M5.1c Key cell** in the radial menu.
+  - `[ ]` **M5.1d Key in the right hand** (BoneAttachment3D, bone mixamorig_RightHand) and a small icon, because the camera does not show the hand.
+  - `[ ]` **M5.1e Use the key.** The key moves into the lock and turns (scripted, no arm animation), rattle on a locked door, matching signs on key and door.
+  - `[ ]` **M5.1f Fill the room.** Note #1 on a table, one food, the Kitchen key, one low obstacle with a jump zone, one-time Space hint. No fear damage.
 - `[ ]` **M5.2 Kitchen.** Window light, props, one food. Move `KitchenFearTrigger` into `kitchen.tscn`. One low obstacle (fallen chair) on the way to the padlock, with a jump zone.
 - `[ ]` **M5.3 Code puzzle.** Three digits: in the wall cabinet, behind the wall clock (lift the clock to see a hole in the wall; discard it or hang it back), and on the refrigerator. Digits are upside-down and out of order. Padlock UI for a 3-digit code.
-- `[ ]` **M5.4 Key #1** opens the corridor door (lit torch) toward the Living Room. Solving the padlock gives +10 Health. 
+- `[ ]` **M5.4 Living Room key** is the reward of the padlock. Solving the padlock gives +10 Health. 
 - `[ ]` **M5.5 Level structure.** Each room is its own scene in `levels/`, and the Main scene loads them.
-**Done when:** start in the Entry Hall, read the note, enter the Kitchen (fear damage starts once), find three digits, solve the padlock, and Key #1 opens the door. The player jumps over the obstacle in both rooms.
+**Done when:** start in the corridor, find the Entry Hall key, read the note, find the Kitchen key, enter the Kitchen (fear damage starts once), find three digits, solve the padlock, and the Living Room key opens its door. The player jumps over the obstacle in both rooms.
  
 **Risks:** how to show upside-down digits; too much time on room decoration (greybox is enough here). Obstacle height at most 0.5 m; it must block the whole path.
 **Concepts:** scene composition, Label3D or textures, UI for the padlock, scene loading.
@@ -167,8 +173,8 @@ Done 27.12.2026.
   3. "Blinking" return of sight, four cycles.
   4. `set_permanent_strength(...)` so the red edge blotches stay until the end.
   5. Heavy breathing for 10 seconds, then it fades.
-- `[ ]` **M6.4 After the event.** Note #3 appears on the shelf, Key #2 is in a drawer, and the torch door toward the Bedroom opens.
-**Done when:** a full walk from the Entry Hall to the Living Room works. The scare happens only once. The permanent blotches stay. Note #3 appears only after the event. Key #2 opens the door.
+- `[ ]` **M6.4 After the event.** Note #3 appears on the shelf, and the Bedroom key is in a drawer.
+**Done when:** a full walk from the Entry Hall to the Living Room works. The scare happens only once. The permanent blotches stay. Note #3 appears only after the event. The Bedroom key opens its door.
  
 **Risks:** loudness (test with low volume first); timing of the sequence; keeping the scare triggered only once.
 **Concepts:** sequences with `await` or Tween, AudioStreamPlayer, screen effects in a CanvasLayer, one-shot flags.
@@ -187,7 +193,7 @@ Done 27.12.2026.
 - `[ ]` **M7.2** When the player finds **note #3** under the bed, the final **note #4** appears on the door, and after the door-opening scene, the credits appear.
 - `[ ]` **M7.3 Ending sequence. Total length at most 20 s.**
   1. After reading Note #4, an unsettling ambient cue starts.
-  2. Key #3 unlocks the final door, which opens about 35 degrees.
+  2. The final key unlocks the final door, which opens about 35 degrees.
   3. Only white for 3-5 seconds.
   4. The camera turns 180 degrees and shows the corridor in complete disarray.
   5. Within 10 seconds, fade to black, then the credits.
@@ -272,18 +278,19 @@ Combat, multiple enemy types, voice acting, branching story, mid-room saves, phy
 3. Which puzzles give +10 Health? Decide in M5.
 4. Confirm the changes above are pasted into the GDD.
 5. The main hall (25.12.2026): the Living Room bookshelf blocks the way onward in the GDD, but in a hall the way onward is the corridor. Decide what the shelf blocks before M6.
-6. The main hall: do finished rooms stay open or close? Decide in M5.
-7. A key in a room scene cannot be assigned to a door in the corridor scene in the Inspector unless both are visible in Main. Solve in M5.5.
-8. M7.2 says "note #3 under the bed". GDD says Note #3 is in the Living Room, Key #3 is under the mattress, and Note #4 appears on the door after the candle is lit. Fix M7.2 before M7.
+6. (Answered 28.12.2026) Finished rooms stay open until the end of the game.
+7. (Answered 28.12.2026) A key and its door share a `key_id`, so they can be in different scenes.
+8. M7.2 says "note #3 under the bed". GDD says Note #3 is in the Living Room, the final key is under the mattress, and Note #4 appears on the door after the candle is lit. Fix M7.2 before M7.
 9. Low objects (under about 1 m) can be reached only while crouching. Decide in M5: tables, or a longer ray.
 10. There is no floor outside the corridor doors yet. The rooms in M5 add it.
 ## Ideas for later
 
 (write new ideas here, not into the current milestone)
 
+- Arm animation for putting the key into the lock (optional, M9).
 - Fade the character when the camera is very close to objects (only if the shoulder camera is not enough).
 - Camera can go into a wall on the right side (shoulder offset). Check in M5 when the real rooms exist.
- - M8 saves: store collected note ids, not NoteData resources.
+ - M8 saves: also store the carried key and the unlocked doors. Store collected note ids, not NoteData resources.
 - Radial menu: you can eat at 100 Health and waste food. Maybe block eating at full Health (decide in playtesting).
 - Sounds through walls: Godot does not make a sound quieter behind a wall, only by distance. The door unlock sound is clearly heard in the next room. Tune Unit Size in M5 (real rooms) or M9 (audio), not in M4.
 - Interaction prompt: replace the text "[E]" / "[LMB]" with an image, like in Amnesia: The Bunker (idea 27.12.2026). Suggested for M9.4. Only ui/interaction_prompt/ changes. Update GDD Section 9 then.

@@ -4,6 +4,7 @@ extends Node
 signal note_collected(note: NoteData)
 signal food_changed(amount: int)
 signal matches_changed(has_matches: bool)
+signal held_key_changed(key_id: StringName)
 
 var food: int = 0:
 	set(value):
@@ -22,6 +23,14 @@ var has_matches: bool = false:
 		matches_changed.emit(has_matches)
 		print("Has matches: ", has_matches)
 
+## The id of the key the player carries. Empty = no key.
+var held_key: StringName = &"":
+	set(value):
+		if value == held_key:
+			return
+		held_key = value
+		held_key_changed.emit(held_key)
+		print("Held key: ", held_key)
 var notes: Array[NoteData] = []
 
 var is_grabbing_door: bool = false

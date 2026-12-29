@@ -2,7 +2,7 @@
 
 ### Game Design Document & Narrative Bible
 
-**Version:** 1.4 (revised 25.12.2026) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.8 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
+**Version:** 1.5 (revised 28.12.2026) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.8 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
 
 ## Table of Contents
 
@@ -109,11 +109,19 @@ Each room is a self-contained loop of exploration and problem-solving that gates
 
 ### 4.1 Setting
 
-An abandoned house, isolated and in unnaturally good condition for how long it appears to have been empty. Four rooms open from one straight corridor: two doors on the left and two on the right. The **final door** is at the far end of the corridor, so the player sees the goal from the start. The order is still strictly linear: **Entry Hall → Kitchen → Living Room → Bedroom → final door.** Locked doors and unlit torches keep this order. There is no open-world exploration, and the player never needs to go back into a finished room.
+An abandoned house, isolated and in unnaturally good condition for how long it appears to have been empty. Four rooms open from one straight corridor: two doors on the left and two on the right. The **final door** is at the far end of the corridor, so the player sees the goal from the start. **The game starts in this corridor.** All five doors are locked and all torches are dark, and the first key is hidden here. The order is still strictly linear: **Corridor → Entry Hall → Kitchen → Living Room → Bedroom → final door.** Locked doors and unlit torches keep this order. There is no open-world exploration, and the player never needs to go back into a finished room.
 
 ### 4.2 Navigation Cue
 
-**Lit wall torches mark traversable doors.** A torch beside a door means it can currently be opened; an unlit or torch-less doorway is locked or inaccessible. This single, consistent visual language means the player is never given an explicit objective marker or waypoint, but always has a clear, readable next goal.
+**Every door is locked until the player uses its key.** Each place hides the key to the next one (5 keys). The keys work like this:
+
+1. A locked door only rattles when the player tries it with LMB.
+2. The player picks up a key with E. Nothing opens yet.
+3. The player holds Q and chooses the key in the radial menu. The key appears in the character's right hand, with a small icon on the screen.
+4. LMB on the correct door: the key moves into the lock and turns, the door unlocks, and the torches beside it light by themselves, as if the house answers. A wrong door only rattles.
+5. The door stays unlocked, and finished rooms stay open, until the end of the game.
+
+**A lit torch means "this door is unlocked".** It does not show where to go next. The clue is a small sign on each key that matches a sign on its door. The game explains the controls once, but never the solution.
 
 ### 4.3 Room Breakdown
 
@@ -121,7 +129,7 @@ An abandoned house, isolated and in unnaturally good condition for how long it a
 
 - **Atmosphere:** Calm, ordinary, almost cozy — deliberately free of horror cues.
 - **Danger:** None. There is no fear damage in this room. It starts when the player enters the Kitchen.
-- **Content:** The player spawns here and finds **Note #1** on a table. Two lit torches mark the door to the Kitchen.
+- **Content:** The player opens this room with the Entry Hall key from the corridor. Inside are **Note #1** on a table, one food, and the **Kitchen key**.
 - **Jump zone:** One low obstacle (about 0.5 m high) blocks the path. The player must jump over it. The room is safe, so the player learns jumping with no pressure.
 - **Design intent:** By the time the player leaves this room, they should feel safe and slightly relieved — a feeling the rest of the game will slowly dismantle.
 
@@ -136,7 +144,7 @@ An abandoned house, isolated and in unnaturally good condition for how long it a
   3. The **third digit** is on the refrigerator.
   - Each digit is printed **upside-down** and the three are **presented out of sequence**, so the player must mentally invert and reorder them to reconstruct the true code (e.g. a real code of 259 might be displayed as fragments that read as 5, 6, 2 upside-down and out of order until correctly interpreted).
   - Once all three digits are found, the player approaches the padlock and solves a short input puzzle, entering the digits in the correct order to unlock it.
-  - **Reward:** **Key #1**, which opens the corridor door leading toward the Living Room (marked by a lit torch).
+  - **Reward:** the **Living Room key**.
 - Fear damage begins here.
 
 #### Room 3 — Living Room
@@ -147,7 +155,7 @@ An abandoned house, isolated and in unnaturally good condition for how long it a
   - **Note #3** — this note does not start visible. It is revealed only after the player triggers the shelf event below, appearing among the shelf's contents.
 - **Puzzle — The Blocked Door:** The path onward is blocked by a heavy bookshelf, which the former occupant pushed in front of the door himself out of fear (see Note #3). The player must push it aside, which costs Stamina.
 - **The First Screamer Encounter:** The moment the player pushes the bookshelf, the Screamer appears (full behavioral spec in [Section 7](#iq5b3x9wkpud)).
-- **After the encounter:** Behind the shelf, the player finds **Note #3** and **Key #2** in a drawer. Key #2 opens the corridor door toward the Bedroom (marked by a lit torch).
+- **After the encounter:** Behind the shelf, the player finds **Note #3** and the **Bedroom key** in a drawer.
 
 #### Room 4 — Bedroom _(Finale)_
 
@@ -156,9 +164,9 @@ An abandoned house, isolated and in unnaturally good condition for how long it a
   1. **Matches** are hidden on the nightstand; they catch a faint glint of ambient light so the player can spot them even in near-total darkness.
   2. Once the matches are found, a **candle** on the desk becomes noticeable the same way — it also catches a faint highlight the player learns to look for.
   3. Lighting the candle reveals enough of the room to find a wall torch, which the player then lights, fully illuminating the Bedroom.
-- **Reward:** With the room lit, the player finds **Key #3** hidden under the mattress.
+- **Reward:** With the room lit, the player finds the **final key** hidden under the mattress.
 - **Final Note (#4):** Appears on the final door, at the far end of the corridor, once the candle is lit. It is the most emotionally direct note in the game (full text in [Section 18](#lc66ly758bly)) and ends with a direct message: the door is the only way out, do not wait, because if you stay still it never leaves you.
-- **The Ending:** After the player reads Note #4, an unsettling ambient cue begins. Key #3 unlocks the final door. The player opens it by about 35 degrees. Beyond it there is only white, held for 3–5 seconds. Then the camera turns 180 degrees, and the player looks back down the corridor, which is now in complete disarray. Within 10 seconds, the screen fades to black and after the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
+- **The Ending:** After the player reads Note #4, an unsettling ambient cue begins. The final key unlocks the final door. The player opens it by about 35 degrees. Beyond it there is only white, held for 3–5 seconds. Then the camera turns 180 degrees, and the player looks back down the corridor, which is now in complete disarray. Within 10 seconds, the screen fades to black and after the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
 
 There is no second key and no choice. Opening the door is the step itself: to face fear, paranoia, and the voices in his head, the player must leave isolation, even when it hurts. One small step changes everything (the butterfly effect). The player’s past (the Screamer) leaves the house together with them. If the game is well received, the story continues from this point; otherwise this is the final ending.
 
@@ -166,7 +174,7 @@ There is no second key and no choice. Opening the door is the step itself: to fa
 
 | **Resource** | **Where Found**                                      | **Used For**                                                                                                                                                                                         |
 | ------------ | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Keys ×3**  | Hidden in each room, gated behind that room's puzzle | Unlock the corridor doors between rooms; used immediately on the door, so they never take an inventory slot                                                                                          |
+| **Keys ×5**  | Corridor, Entry Hall, Kitchen, Living Room, Bedroom | Each key unlocks one corridor door. The player carries one key at a time, takes it in hand through the radial menu, and uses it on the door with LMB (Section 4.2). The key is then gone. |
 | ---          | ---                                                  | ---                                                                                                                                                                                                  |
 | **Pages ×4** | Tables, floors, and shelves throughout the house     | Narrative — no mechanical effect, purely story; stored in the journal                                                                                                                                |
 | ---          | ---                                                  | ---                                                                                                                                                                                                  |
@@ -175,7 +183,7 @@ There is no second key and no choice. Opening the door is the step itself: to fa
 | **Matches**  | Bedroom nightstand                                   | Required to see in the dark and to light candles and torches                                                                                                                                         |
 | ---          | ---                                                  | ---                                                                                                                                                                                                  |
 
-There is no slot-based inventory. Keys are used immediately, and pages are kept in the **journal** (Tab to open), which lists every note found so far, as in Amnesia. Food and matches are carried without a capacity limit, so the player never has to manage space or make discard decisions. Food is eaten through the radial menu (see Section 9).
+There is no slot-based inventory. The player carries one key at a time (Section 4.2), and pages are kept in the **journal** (Tab to open), which lists every note found so far, as in Amnesia. Food and matches are carried without a capacity limit, so the player never has to manage space or make discard decisions. Food is eaten through the radial menu (see Section 9).
 
 ## 6\. Puzzle Design
 
@@ -226,7 +234,7 @@ The Screamer's single scripted appearance is triggered when the player pushes th
 
 ### 8.2 Win Condition
 
-The player reaches the Bedroom, finds Key #3, returns to the corridor, and reads the final note on the final door. The player opens the final door by about 35 degrees. Only white is visible for 3–5 seconds. Then the camera turns 180 degrees to show the corridor in complete disarray. Within 10 seconds, the screen fades to black and After the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
+The player reaches the Bedroom, finds the final key, returns to the corridor, and reads the final note on the final door. The player opens the final door by about 35 degrees. Only white is visible for 3–5 seconds. Then the camera turns 180 degrees to show the corridor in complete disarray. Within 10 seconds, the screen fades to black and After the credits, an end menu appears with two buttons: return to the menu or exit to the desktop.
 
 ### 8.3 Lose Condition
 
@@ -237,7 +245,7 @@ If the player's Health reaches 0, the game restarts from the last checkpoint —
 - **Top-left HUD:** Health and Stamina bars.
 - **Interaction prompt:** Contextual "E" prompt for picking up, reading, and interacting with objects.
 - **Journal:** Opens on Tab press and shows a list of all collected notes. Selecting a note opens the pages viewer. The game pauses while the journal or the pages viewer is open (no fear damage, no Stamina change), but the audio keeps playing.
-- **Radial menu:** A BioShock-style radial menu is used to eat food. The player holds Q to open it and points the mouse at Food. The Food cell shows how many portions the player carries. Each left click eats one portion (+20 Health), and the menu stays open until Q is released. (Changed 16.12.2026: replaces the earlier "visual stack" idea; simpler to play.)
+- **Radial menu:** A BioShock-style radial menu is used to eat food. The player holds Q to open it and points the mouse at Food. The Food cell shows how many portions the player carries. Each left click eats one portion (+20 Health), and the menu stays open until Q is released. (Changed 16.12.2026: replaces the earlier "visual stack" idea; simpler to play.) The menu also has one Key cell: choosing it puts the carried key in the character's right hand (added 28.12.2026).
 - **Pages viewer:** A crumpled sheet of paper appears in the center of the screen. To help the player read the difficult handwriting, a text with a blurred background will be placed over it; closes with Escape.
 - **Damage feedback:** Red blotches flash across the whole screen each time the player loses Health (see 3.4).
 - **End menu:** After the credits: the main menu, as at the start of the game, but now New game is enabled rather than grayed out or Quit.
@@ -245,7 +253,7 @@ If the player's Health reaches 0, the game restarts from the last checkpoint —
 ## 10\. Art Direction
 
 - **Visual tone:** Realistic-leaning, low-saturation interiors — a house that looks lived-in rather than derelict, which is unsettling precisely because nothing looks obviously "haunted."
-- **Lighting:** The torch-as-navigation system doubles as the primary art direction tool — warm, flickering torchlight against otherwise dim or naturally-lit rooms creates a readable path without breaking immersion with UI markers.
+- **Lighting:** Torches are the primary art direction tool. A corridor torch lights by itself when its door is unlocked, so warm, flickering light slowly fills the dark corridor as the player progresses, without UI markers.
 - **Color language:** Each room shifts subtly cooler and more desaturated than the last, mirroring the emotional descent of the notes — the Entry Hall reads warm and ordinary; the Bedroom reads near-monochrome before the candle is lit.
 - **The Screamer:** Never fully or clearly shown. Its presence should be communicated almost entirely through light, sound, and screen effects (the blinding flash, the red screen blotches) rather than a fully rendered character model, keeping both budget and dread proportional to the game's scope.
 

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cxv60e4ag8yvo" path="res://ui/damage_overlay/damage_overlay.tscn" id="3_m1504"]
 [ext_resource type="PackedScene" uid="uid://cs3f6ey0kxwwf" path="res://ui/tutorial_hint/tutorial_hint.tscn" id="4_1fput"]
 [ext_resource type="PackedScene" uid="uid://b3krbao4h5qqe" path="res://ui/interaction_prompt/interaction_prompt.tscn" id="6_5k4jt"]
+[ext_resource type="PackedScene" uid="uid://bq6bmsrh53aei" path="res://levels/entry_hall/entry_hall.tscn" id="10_jw1n3"]
 [ext_resource type="PackedScene" uid="uid://dkooofevquobq" path="res://ui/pages_viewer/pages_viewer.tscn" id="11_xdh4e"]
 [ext_resource type="PackedScene" uid="uid://da5cvu5se11ma" path="res://ui/journal/journal.tscn" id="12_c7dyn"]
 [ext_resource type="PackedScene" uid="uid://ccmm0425gt5a7" path="res://ui/radial_menu/radial_menu.tscn" id="14_6yxbg"]
@@ -55,3 +56,6 @@ pages_viewer = NodePath("../PagesViewer")
 player = NodePath("../Player")
 
 [node name="Corridor" parent="." unique_id=164347374 instance=ExtResource("18_iwo8l")]
+
+[node name="EntryHall" parent="." unique_id=1568580524 instance=ExtResource("10_jw1n3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, -3)

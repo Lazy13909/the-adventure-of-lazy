@@ -1,7 +1,7 @@
-HANDOFF: The Adventure of Lazy (28.12.2026)
+HANDOFF: The Adventure of Lazy (29.12.2026)
 Godot 4.8, GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.4, roadmap.md and gamedev_progress.md (28.12.2026, after M4) are in
+GDD 1.5, roadmap.md and gamedev_progress.md (28.12.2026, after M4) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
@@ -9,7 +9,15 @@ new ideas go to "Ideas for later", update notes after each milestone.
 STATUS
 M0, M1, M2, M3 and M4 done (M4: 27.12.2026, final test passed).
 The M4 cleanup is done and on GitHub (28.12.2026, commit 03b3dc7).
-NEXT: M5.1 Entry Hall. Decide first how room scenes connect to the corridor.
+M5.1a (empty Entry Hall) done 28.12.2026. New key system decided the same day:
+see GDD 1.5 Section 4.2 and roadmap M5.1. It replaces the key rules below.
+M5.1b (carry the key) done 29.12.2026.
+NEXT: M5.1c Key cell in the radial menu.
+
+CODE STATE (M5.1b)
+- Pickup saves the key id in GameState.held_key; LMB on the door with the same
+  key_id unlocks it. This replaces the M4.2 behaviour below.
+- Code not reviewed (not on GitHub on 29.12.2026). Check the real files first.
 
 CODE STATE (M4.5)
 - levels/corridor/corridor.tscn, in main.tscn at (0, 0, 0): CSG floor and walls
@@ -135,8 +143,9 @@ Rename files only in the Godot FileSystem dock (Windows: use a _tmp name).
 DECISIONS
 - Doors: direct manipulation with LMB, scripted, not physics. E does not
   open doors. Ending door may use AnimationPlayer (M7).
-- Keys: picking up a key unlocks its door at once. No inventory step and
-  no "has key" flag. The torch and the door sound give the feedback.
+- Keys (28.12.2026, GDD 4.2): pick up, choose in the radial menu, key in the
+  right hand + icon, LMB on the door with the same key_id. Unlocked doors and
+  finished rooms stay open. The torch and the door sound give the feedback.
 - Torches listen to their door; the door does not know them. Torch is a
   Node3D (no "[E]"). Lighting it with matches comes in M7.
 - Every E object extends Interactable; behavior in _on_interact().
@@ -209,9 +218,6 @@ LEARNING NOTES
 
 OPEN QUESTIONS
 - Main hall: what does the Living Room bookshelf block now? (before M6)
-- Main hall: do finished rooms stay open or close? (M5)
-- A key in a room scene and its door in the corridor scene: how to connect
-  them? (M5.5)
 - Prompt image instead of text, like Amnesia: The Bunker (suggested for M9)
 - Main menu / pause menu (decide in M8).
 - Does the Screamer still follow the player after the final door?

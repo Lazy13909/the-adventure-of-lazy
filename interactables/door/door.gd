@@ -5,6 +5,8 @@ class_name Door extends Interactable
 signal unlocked
 
 @export var is_locked: bool = false
+## The key with the same id opens this door.
+@export var key_id: StringName
 @export_range(90.0, 180.0) var max_angle_degrees: float = 120.0
 ## Degrees per pixel of mouse movement.
 @export var push_strength: float = 0.5
@@ -45,13 +47,19 @@ func unlock() -> void:
 
 func start_grab(grabber: Node3D) -> void:
 	if is_locked:
-		print("Door is locked")
+		_try_held_key()
 		return
 	_grabber = grabber
 	var to_grabber: Vector3 = grabber.global_position - global_position
 	_side = 1.0 if to_grabber.dot(_closed_forward) > 0.0 else -1.0
 	GameState.is_grabbing_door = true
 
+func _try_held_key() -> void:
+	if key_id.is_empty() or GameState.held_key != key_id:
+		print("Door is locked")
+		return
+	GameState.held_key = &""
+	unlock()
 
 func _release() -> void:
 	_grabber = null
