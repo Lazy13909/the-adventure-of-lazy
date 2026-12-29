@@ -143,7 +143,7 @@ Done 27.12.2026.
 - `[~]` **M5.1 Entry Hall and the new key system** (GDD 1.5, Section 4.2). The game starts in the corridor, all doors locked.
   - `[x]` **M5.1a Empty room** (`levels/entry_hall/`), placed in Main at (1.7, 0, -3). Done 28.12.2026.
   - `[x]` **M5.1b Carry the key.** Pickup saves the key id in `GameState.held_key`. LMB on the door with the same id unlocks it. Done 29.12.2026.
-  - `[ ]` **M5.1c Key cell** in the radial menu.
+  - `[x]` **M5.1c Key cell** in the radial menu. Done 29.12.2026.
   - `[ ]` **M5.1d Key in the right hand** (BoneAttachment3D, bone mixamorig_RightHand) and a small icon, because the camera does not show the hand.
   - `[ ]` **M5.1e Use the key.** The key moves into the lock and turns (scripted, no arm animation), rattle on a locked door, matching signs on key and door.
   - `[ ]` **M5.1f Fill the room.** Note #1 on a table, one food, the Kitchen key, one low obstacle with a jump zone, one-time Space hint. No fear damage.

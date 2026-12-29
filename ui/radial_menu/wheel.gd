@@ -1,6 +1,7 @@
 class_name RadialWheel extends Control
 
 const FOOD_SECTOR := 3 # Top. Only true when sector_count = 4.
+const KEY_SECTOR := 1 # Bottom.
 
 @export var radius: float = 200.0
 @export var inner_radius: float = 60.0

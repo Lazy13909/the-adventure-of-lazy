@@ -29,7 +29,8 @@ Updated: 29.12.2026
  
 ## Current milestone
  
-M5: Entry Hall and Kitchen (in progress). M5.1a and M5.1b done, next is M5.1c (key cell).
+M5: Entry Hall and Kitchen (in progress). M5.1a, M5.1b and M5.1c done, next is M5.1d
+(key in the right hand).
 M4 done (27.12.2026): door, key, torch, sounds, greybox corridor.
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
@@ -280,11 +281,20 @@ M3 cleanup pass done (17.12.2026).
 - M5.1b carry the key (29.12.2026, the person reports it is finished):
   - Goal: pickup saves the key id in GameState.held_key. LMB on the door with
     the same key_id unlocks it. Replaces "pickup unlocks the door at once".
-  - Code not reviewed yet (not on GitHub on 29.12.2026). Add the real names
-    and details here after a push.
+  - Code (commit 11c3898, read on 29.12.2026): DoorKey and Door have
+    @export key_id. GameState.held_key (setter, signal held_key_changed).
+    door.gd: _try_held_key() clears held_key and calls unlock().
+  - Key ids: entry_hall, kitchen, living_room, bedroom, final.
+- M5.1c key cell (29.12.2026, the person reports it works; code not on
+  GitHub yet, so not reviewed):
+  - KeyLabel under Wheel. Bottom sector: KEY_SECTOR = 1.
+  - GameState.key_in_hand: true after a click on the Key cell. A change of
+    held_key sets it to false.
+  - A door opens only with key_in_hand and the same key_id.
+  - Cell text: "No key", "Key", "Key (in hand)".
 ## In progress
 
-- Nothing. Next: M5.1c, the Key cell in the radial menu.
+- Nothing. Next: M5.1d, the key in the right hand.
 ## Known bugs
  
 - No floor outside the corridor doors yet (the rooms come in M5).
@@ -501,10 +511,12 @@ M3 cleanup pass done (17.12.2026).
   29. What goes wrong in the prompt without the else: part?
   30. A hole is 2.2 m high, at Y = -0.5 in a wall with its center at Y = 1.5.
       How high is the top of the hole above the floor?
+  31. M5.1c: why does key_in_hand become false after you unlock the door?
+      Which line does it?
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
 
-M5.1c: Key cell in the radial menu (GDD 4.2 and 9). Choosing it takes the
-carried key in hand.
-Before that: commit and push M5.1b.
+M5.1d: show the key in the character's right hand (BoneAttachment3D, bone
+mixamorig_RightHand) and a small icon on the screen (GDD 4.2).
+Before that: commit and push M5.1c.

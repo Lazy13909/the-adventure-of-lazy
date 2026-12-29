@@ -1,7 +1,7 @@
 HANDOFF: The Adventure of Lazy (29.12.2026)
 Godot 4.8, GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.5, roadmap.md and gamedev_progress.md (28.12.2026, after M4) are in
+GDD 1.5, roadmap.md and gamedev_progress.md (29.12.2026, after M5.1c) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
@@ -12,19 +12,30 @@ The M4 cleanup is done and on GitHub (28.12.2026, commit 03b3dc7).
 M5.1a (empty Entry Hall) done 28.12.2026. New key system decided the same day:
 see GDD 1.5 Section 4.2 and roadmap M5.1. It replaces the key rules below.
 M5.1b (carry the key) done 29.12.2026.
-NEXT: M5.1c Key cell in the radial menu.
+M5.1c (Key cell) done 29.12.2026, works; push it to GitHub.
+NEXT: M5.1d key in the right hand + screen icon.
+
+CODE STATE (M5.1c, not reviewed: not on GitHub yet)
+- radial_menu.tscn: KeyLabel under Wheel. wheel.gd: KEY_SECTOR = 1 (bottom).
+- radial_menu.gd: left click -> _choose() -> _eat() or _take_key().
+  _update_key_label() in open(): "No key" / "Key" / "Key (in hand)".
+- GameState.key_in_hand (plain var, no signal yet). The held_key setter sets
+  it to false. M5.1d needs to know when it changes (model and icon).
 
 CODE STATE (M5.1b)
-- Pickup saves the key id in GameState.held_key; LMB on the door with the same
-  key_id unlocks it. This replaces the M4.2 behaviour below.
-- Code not reviewed (not on GitHub on 29.12.2026). Check the real files first.
+- @export key_id on DoorKey and Door. GameState.held_key (setter, signal
+  held_key_changed). E on a key saves the id and deletes the key.
+- door.gd: LMB on a locked door -> _try_held_key(): needs key_in_hand and the
+  same key_id, then clears held_key and calls unlock().
+- Key ids: entry_hall, kitchen, living_room, bedroom, final.
+- This replaces the M4.2 behaviour below.
 
 CODE STATE (M4.5)
 - levels/corridor/corridor.tscn, in main.tscn at (0, 0, 0): CSG floor and walls
   with holes, Doors (Node3D) > EntryHallDoor, LivingRoomDoor (left, +X),
-  KitchenDoor, BedroomDoor (right, -X), FinalDoor (+Z end). Only KitchenDoor
-  is open. Torches (Node3D) > KitchenTorch1, KitchenTorch2, LivingRoomTorch.
-  LivingRoomKey opens LivingRoomDoor. No floor outside the doors yet.
+  KitchenDoor, BedroomDoor (right, -X), FinalDoor (+Z end). All five are
+  locked. Torches (Node3D) > KitchenTorch1, KitchenTorch2, LivingRoomTorch,
+  EntryHallTorch. EntryHallKey (id entry_hall) lies in the corridor.
 - main.tscn: only player, UI, light, corridor. Old rooms with notes, food, fear
   trigger, jump zone: levels/test_level.tscn (run with F6).
 - door.gd: _on_interact() is pass. E does nothing on doors, only LMB.
@@ -217,6 +228,7 @@ LEARNING NOTES
 - Learned in the cleanup: f vs f(event) (a Callable is always true).
 
 OPEN QUESTIONS
+- M5.1c check question: why is key_in_hand false after unlocking a door?
 - Main hall: what does the Living Room bookshelf block now? (before M6)
 - Prompt image instead of text, like Amnesia: The Bunker (suggested for M9)
 - Main menu / pause menu (decide in M8).

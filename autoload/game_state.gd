@@ -23,12 +23,14 @@ var has_matches: bool = false:
 		matches_changed.emit(has_matches)
 		print("Has matches: ", has_matches)
 
+var key_in_hand: bool = false
 ## The id of the key the player carries. Empty = no key.
 var held_key: StringName = &"":
 	set(value):
 		if value == held_key:
 			return
 		held_key = value
+		key_in_hand = false
 		held_key_changed.emit(held_key)
 		print("Held key: ", held_key)
 var notes: Array[NoteData] = []

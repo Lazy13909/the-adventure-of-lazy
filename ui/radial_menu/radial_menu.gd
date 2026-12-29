@@ -6,6 +6,7 @@ const HEAL_PER_PORTION := 20
 
 @onready var wheel: RadialWheel = $Dim/Wheel
 @onready var food_count: Label = $Dim/Wheel/FoodCount
+@onready var key_label: Label = $Dim/Wheel/KeyLabel
 
 func _ready() -> void:
 	add_to_group("blocking_ui")
@@ -28,7 +29,7 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") and is_open():
 		get_viewport().set_input_as_handled()
 	elif is_open() and _is_left_click(event):
-		_eat()
+		_choose()
 		get_viewport().set_input_as_handled()
 
 func open() -> void:
@@ -37,6 +38,7 @@ func open() -> void:
 	get_viewport().warp_mouse(wheel.global_position)
 	wheel.update_selection(wheel.global_position)
 	_update_food_count()
+	_update_key_label()
 
 func close() -> void:
 	visible = false
@@ -58,3 +60,23 @@ func _eat() -> void:
 
 func _update_food_count() -> void:
 	food_count.text = str(GameState.food)
+
+func _choose() -> void:
+	if wheel.selected == RadialWheel.FOOD_SECTOR:
+		_eat()
+	elif wheel.selected == RadialWheel.KEY_SECTOR:
+		_take_key()
+
+func _take_key() -> void:
+	if GameState.held_key.is_empty():
+		return
+	GameState.key_in_hand = true
+	_update_key_label()
+
+func _update_key_label() -> void:
+	if GameState.held_key.is_empty():
+		key_label.text = "No key"
+	elif GameState.key_in_hand:
+		key_label.text = "Key (in hand)"
+	else:
+		key_label.text = "Key"

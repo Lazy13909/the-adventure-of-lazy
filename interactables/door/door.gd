@@ -55,7 +55,7 @@ func start_grab(grabber: Node3D) -> void:
 	GameState.is_grabbing_door = true
 
 func _try_held_key() -> void:
-	if key_id.is_empty() or GameState.held_key != key_id:
+	if key_id.is_empty() or not GameState.key_in_hand or GameState.held_key != key_id:
 		print("Door is locked")
 		return
 	GameState.held_key = &""
