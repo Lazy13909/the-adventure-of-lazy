@@ -1,8 +1,10 @@
 class_name Door extends Interactable
 
 ## Hold LMB on the door and move the mouse to swing it (like Amnesia).
-
 signal unlocked
+
+## How far a locked door shakes, in degrees.
+const RATTLE_ANGLE := 1.5
 
 @export var is_locked: bool = false
 ## The key with the same id opens this door.
@@ -25,7 +27,10 @@ var _grabber: Node3D = null
 var _closed_rotation_y: float = 0.0
 var _closed_forward: Vector3 = Vector3.ZERO
 
+var _rattle_tween: Tween
+
 @onready var unlock_sound: AudioStreamPlayer3D = $UnlockSound
+@onready var rattle_sound: AudioStreamPlayer3D = $RattleSound
 
 func _ready() -> void:
 	super._ready()
@@ -56,10 +61,22 @@ func start_grab(grabber: Node3D) -> void:
 
 func _try_held_key() -> void:
 	if key_id.is_empty() or not GameState.key_in_hand or GameState.held_key != key_id:
-		print("Door is locked")
+		_rattle()
 		return
 	GameState.held_key = &""
 	unlock()
+
+func _rattle() -> void:
+	if _rattle_tween and _rattle_tween.is_running():
+		return
+	rattle_sound.play()
+	var shake: float = deg_to_rad(RATTLE_ANGLE)
+	_rattle_tween = create_tween()
+	_rattle_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	for i in 3:
+		_rattle_tween.tween_property(self, "rotation:y", _closed_rotation_y + shake, 0.04)
+		_rattle_tween.tween_property(self, "rotation:y", _closed_rotation_y - shake, 0.04)
+	_rattle_tween.tween_property(self, "rotation:y", _closed_rotation_y, 0.04)
 
 func _release() -> void:
 	_grabber = null
