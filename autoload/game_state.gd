@@ -5,6 +5,7 @@ signal note_collected(note: NoteData)
 signal food_changed(amount: int)
 signal matches_changed(has_matches: bool)
 signal held_key_changed(key_id: StringName)
+signal key_in_hand_changed(in_hand: bool)
 
 var food: int = 0:
 	set(value):
@@ -23,7 +24,14 @@ var has_matches: bool = false:
 		matches_changed.emit(has_matches)
 		print("Has matches: ", has_matches)
 
-var key_in_hand: bool = false
+## True after the player takes the key in the radial menu.
+var key_in_hand: bool = false:
+	set(value):
+		if value == key_in_hand:
+			return
+		key_in_hand = value
+		key_in_hand_changed.emit(key_in_hand)
+
 ## The id of the key the player carries. Empty = no key.
 var held_key: StringName = &"":
 	set(value):
@@ -33,6 +41,7 @@ var held_key: StringName = &"":
 		key_in_hand = false
 		held_key_changed.emit(held_key)
 		print("Held key: ", held_key)
+		
 var notes: Array[NoteData] = []
 
 var is_grabbing_door: bool = false

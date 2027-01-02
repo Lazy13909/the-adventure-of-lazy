@@ -1,5 +1,5 @@
 # Game Dev Progress
-Updated: 29.12.2026
+Updated: 02.01.2027
  
 ## Setup
  
@@ -29,8 +29,8 @@ Updated: 29.12.2026
  
 ## Current milestone
  
-M5: Entry Hall and Kitchen (in progress). M5.1a, M5.1b and M5.1c done, next is M5.1d
-(key in the right hand).
+M5: Entry Hall and Kitchen (in progress). M5.1a to M5.1d done, next is M5.1e
+(use the key).
 M4 done (27.12.2026): door, key, torch, sounds, greybox corridor.
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
@@ -285,19 +285,30 @@ M3 cleanup pass done (17.12.2026).
     @export key_id. GameState.held_key (setter, signal held_key_changed).
     door.gd: _try_held_key() clears held_key and calls unlock().
   - Key ids: entry_hall, kitchen, living_room, bedroom, final.
-- M5.1c key cell (29.12.2026, the person reports it works; code not on
-  GitHub yet, so not reviewed):
+- M5.1c key cell (29.12.2026, the person reports it works; on GitHub,
+  reviewed on 29.12.2026, no bugs found):
   - KeyLabel under Wheel. Bottom sector: KEY_SECTOR = 1.
   - GameState.key_in_hand: true after a click on the Key cell. A change of
     held_key sets it to false.
   - A door opens only with key_in_hand and the same key_id.
   - Cell text: "No key", "Key", "Key (in hand)".
+- M5.1d key in the right hand + icon (the person reports on 02.01.2027 that
+  everything works; code not on GitHub yet, so not reviewed). The plan:
+  - GameState: signal key_in_hand_changed(in_hand), key_in_hand has a setter.
+  - player/character/erika.tscn: Skeleton3D > RightHand (BoneAttachment3D,
+    bone mixamorig_RightHand) > HeldKey (MeshInstance3D, yellow box
+    0.14 x 0.02 x 0.04 at (0.06, 0.08, 0), held_key.gd).
+  - ui/key_icon/: KeyIcon (CanvasLayer, key_icon.gd) > Margin
+    (MarginContainer, Mouse Filter Ignore) > IconLabel ("KEY"). In Main.
+  - Both scripts show or hide themselves on key_in_hand_changed.
 ## In progress
 
-- Nothing. Next: M5.1d, the key in the right hand.
+- Nothing. Next: M5.1e, use the key.
 ## Known bugs
  
 - No floor outside the corridor doors yet (the rooms come in M5).
+- Future risk (M5.1f): picking up a second key replaces held_key, and the
+  first key is already deleted. The room order prevents this now.
 - Low objects (lower than about 1 m) can be reached only while crouching:
   the ray is 2.2 m and starts at the camera, behind the player (measured in
   a copy, 27.12.2026). Decide in M5 if it is OK (longer ray, or tables).
@@ -417,6 +428,8 @@ M3 cleanup pass done (17.12.2026).
   uses the autoload Sfx. A parent calls play() on its own child directly.
 - Movement speeds (27.12.2026): do not change them until the end of M6.
   If a speed changes, change the animation speed too.
+- Key in hand (M5.1d): the model and the icon listen to one signal. The icon
+  is needed because with a straight camera the hand is just below the screen.
 ## Open questions
  
 1. Main menu / pause menu: decide in M8.
@@ -512,11 +525,15 @@ M3 cleanup pass done (17.12.2026).
   30. A hole is 2.2 m high, at Y = -0.5 in a wall with its center at Y = 1.5.
       How high is the top of the hole above the floor?
   31. M5.1c: why does key_in_hand become false after you unlock the door?
-      Which line does it?
+      Which line does it? (Explained on 29.12.2026, not confirmed yet.)
+  32. M5.1d: why does held_key.gd connect to a signal and not check
+      key_in_hand in _process()?
+- Used in M5.1d: BoneAttachment3D (follows one bone), a 3D node in the world
+  vs a CanvasLayer on the screen, two listeners on one signal.
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
 
-M5.1d: show the key in the character's right hand (BoneAttachment3D, bone
-mixamorig_RightHand) and a small icon on the screen (GDD 4.2).
-Before that: commit and push M5.1c.
+M5.1e: use the key. The key moves into the lock and turns (scripted, no arm
+animation), a locked door rattles, matching signs on key and door (GDD 4.2).
+Before that: commit and push M5.1d.

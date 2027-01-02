@@ -1,7 +1,7 @@
-HANDOFF: The Adventure of Lazy (29.12.2026)
+HANDOFF: The Adventure of Lazy (02.01.2027)
 Godot 4.8, GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.5, roadmap.md and gamedev_progress.md (29.12.2026, after M5.1c) are in
+GDD 1.5, roadmap.md and gamedev_progress.md (02.01.2027, after M5.1d) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
@@ -12,15 +12,21 @@ The M4 cleanup is done and on GitHub (28.12.2026, commit 03b3dc7).
 M5.1a (empty Entry Hall) done 28.12.2026. New key system decided the same day:
 see GDD 1.5 Section 4.2 and roadmap M5.1. It replaces the key rules below.
 M5.1b (carry the key) done 29.12.2026.
-M5.1c (Key cell) done 29.12.2026, works; push it to GitHub.
-NEXT: M5.1d key in the right hand + screen icon.
+M5.1c (Key cell) done 29.12.2026, on GitHub, reviewed.
+M5.1d (key in the right hand + icon) works (02.01.2027); push it to GitHub.
+NEXT: M5.1e use the key (lock and turn, rattle, matching signs).
 
-CODE STATE (M5.1c, not reviewed: not on GitHub yet)
+CODE STATE (M5.1d, not reviewed: not on GitHub yet)
+- GameState: signal key_in_hand_changed(in_hand); key_in_hand has a setter.
+- player/character/erika.tscn: Skeleton3D > RightHand (BoneAttachment3D) >
+  HeldKey (MeshInstance3D, held_key.gd).
+- ui/key_icon/: key_icon.tscn + key_icon.gd (CanvasLayer in Main, "KEY").
+
+CODE STATE (M5.1c, reviewed 29.12.2026)
 - radial_menu.tscn: KeyLabel under Wheel. wheel.gd: KEY_SECTOR = 1 (bottom).
 - radial_menu.gd: left click -> _choose() -> _eat() or _take_key().
   _update_key_label() in open(): "No key" / "Key" / "Key (in hand)".
-- GameState.key_in_hand (plain var, no signal yet). The held_key setter sets
-  it to false. M5.1d needs to know when it changes (model and icon).
+- GameState.key_in_hand. The held_key setter sets it to false.
 
 CODE STATE (M5.1b)
 - @export key_id on DoorKey and Door. GameState.held_key (setter, signal
@@ -147,7 +153,7 @@ CODE STATE (M2.6)
 FOLDERS (res://)
 autoload/, player/ (character/, camera/, state_machine/, fear_damage/,
 interaction/), ui/ (hud/, damage_overlay/, interaction_prompt/,
-pages_viewer/, journal/, tutorial_hint/, radial_menu/), levels/ (kitchen/, jump_zone/, corridor/, main.tscn, test_level.tscn),
+pages_viewer/, journal/, tutorial_hint/, radial_menu/, key_icon/), levels/ (kitchen/, jump_zone/, corridor/, main.tscn, test_level.tscn),
 interactables/ (note/, food/, door/, door_key/, torch/), shaders/, audio/, assets/, docs/.
 Rename files only in the Godot FileSystem dock (Windows: use a _tmp name).
 
@@ -228,7 +234,9 @@ LEARNING NOTES
 - Learned in the cleanup: f vs f(event) (a Callable is always true).
 
 OPEN QUESTIONS
-- M5.1c check question: why is key_in_hand false after unlocking a door?
+- M5.1c: why key_in_hand is false after unlocking was explained (setter);
+  understanding not confirmed.
+- M5.1d check question: why a signal and not _process() in held_key.gd?
 - Main hall: what does the Living Room bookshelf block now? (before M6)
 - Prompt image instead of text, like Amnesia: The Bunker (suggested for M9)
 - Main menu / pause menu (decide in M8).
