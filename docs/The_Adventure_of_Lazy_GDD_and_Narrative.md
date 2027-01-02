@@ -2,7 +2,7 @@
 
 ### Game Design Document & Narrative Bible
 
-**Version:** 1.5 (revised 28.12.2026) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.8 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
+**Version:** 1.6 (revised 02.01.2027) **Original Date:** 28.06.2026 **Author:** Lazy **Engine:** Godot 4.8 **Genre:** Short-form psychological/mystery horror — third-person exploration & light puzzle **Platform:** PC (Windows), distributed via itch.io **Target Audience:** Adults 18+ — fans of atmospheric, narrative-driven horror (e.g. _Visage_, _What Remains of Edith Finch_, _The Beast Inside_ notes-and-exploration segments) **Estimated Playtime:** 20–35 minutes (single sitting, single ending)
 
 ## Table of Contents
 
@@ -116,8 +116,8 @@ An abandoned house, isolated and in unnaturally good condition for how long it a
 **Every door is locked until the player uses its key.** Each place hides the key to the next one (5 keys). The keys work like this:
 
 1. A locked door only rattles when the player tries it with LMB.
-2. The player picks up a key with E. Nothing opens yet.
-3. The player holds Q and chooses the key in the radial menu. The key appears in the character's right hand, with a small icon on the screen.
+2. The player picks up a key with E. A small key icon appears in the center of the screen for a few seconds, then fades out. Nothing opens yet.
+3. The player holds Q and chooses the key in the radial menu. The key appears in the character's right hand. The radial menu is also where the player checks what they carry.
 4. LMB on the correct door: the key moves into the lock and turns, the door unlocks, and the torches beside it light by themselves, as if the house answers. A wrong door only rattles.
 5. The door stays unlocked, and finished rooms stay open, until the end of the game.
 

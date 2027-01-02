@@ -1,7 +1,7 @@
 HANDOFF: The Adventure of Lazy (02.01.2027)
 Godot 4.8, GDScript (tabs), VS Code, Windows.
 Mentor role, English only (A2).
-GDD 1.5, roadmap.md and gamedev_progress.md (02.01.2027, after M5.1d) are in
+GDD 1.6, roadmap.md and gamedev_progress.md (02.01.2027, after M5.1e step 1) are in
 the project files (knowledge/). Repo: github.com/Lazy13909/the-adventure-of-lazy
 Rules: one task at a time, test before moving on, greybox first,
 new ideas go to "Ideas for later", update notes after each milestone.
@@ -13,14 +13,23 @@ M5.1a (empty Entry Hall) done 28.12.2026. New key system decided the same day:
 see GDD 1.5 Section 4.2 and roadmap M5.1. It replaces the key rules below.
 M5.1b (carry the key) done 29.12.2026.
 M5.1c (Key cell) done 29.12.2026, on GitHub, reviewed.
-M5.1d (key in the right hand + icon) works (02.01.2027); push it to GitHub.
-NEXT: M5.1e use the key (lock and turn, rattle, matching signs).
+M5.1d (key in the right hand + icon) done 02.01.2027, on GitHub, reviewed.
+M5.1e step 1 (locked door rattles) done 02.01.2027, on GitHub, reviewed.
+NEXT: M5.1e step 2, the key moves into the lock and turns.
+Step 3: matching signs on keys and doors.
 
-CODE STATE (M5.1d, not reviewed: not on GitHub yet)
+CODE STATE (M5.1e step 1)
+- door.gd: _rattle() Tween on rotation:y (1.5 degrees, 0.28 s), called when
+  _try_held_key() fails. door.tscn: RattleSound (audio/door_rattle.wav).
+- key_icon.gd: listens to held_key_changed; "KEY" at the center fades in on
+  pickup, stays 2 s, fades out.
+
+CODE STATE (M5.1d, reviewed 02.01.2027)
 - GameState: signal key_in_hand_changed(in_hand); key_in_hand has a setter.
 - player/character/erika.tscn: Skeleton3D > RightHand (BoneAttachment3D) >
   HeldKey (MeshInstance3D, held_key.gd).
-- ui/key_icon/: key_icon.tscn + key_icon.gd (CanvasLayer in Main, "KEY").
+  The key is in the hand only after choosing it in the radial menu.
+- ui/key_icon/: key_icon.tscn + key_icon.gd (CanvasLayer in Main).
 
 CODE STATE (M5.1c, reviewed 29.12.2026)
 - radial_menu.tscn: KeyLabel under Wheel. wheel.gd: KEY_SECTOR = 1 (bottom).
@@ -237,6 +246,7 @@ OPEN QUESTIONS
 - M5.1c: why key_in_hand is false after unlocking was explained (setter);
   understanding not confirmed.
 - M5.1d check question: why a signal and not _process() in held_key.gd?
+- M5.1e check question: "for i in 1" in _rattle(): how long is the rattle?
 - Main hall: what does the Living Room bookshelf block now? (before M6)
 - Prompt image instead of text, like Amnesia: The Bunker (suggested for M9)
 - Main menu / pause menu (decide in M8).

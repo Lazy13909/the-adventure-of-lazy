@@ -7,7 +7,7 @@ Updated: 02.01.2027
 - OS: Windows
 - Language: GDScript (tabs for indentation, see .editorconfig)
 - Editor: VS Code
-- GDD: in Project Knowledge (v1.5, new key system added 28.12.2026)
+- GDD: in Project Knowledge (v1.6, key icon changed 02.01.2027)
 - Roadmap: roadmap.md in Project Knowledge (and docs/ in the repo)
 - Type: 3D only, third-person
 - Repo: github.com/Lazy13909/the-adventure-of-lazy
@@ -29,8 +29,8 @@ Updated: 02.01.2027
  
 ## Current milestone
  
-M5: Entry Hall and Kitchen (in progress). M5.1a to M5.1d done, next is M5.1e
-(use the key).
+M5: Entry Hall and Kitchen (in progress). M5.1a to M5.1d done. M5.1e is in progress:
+step 1 (rattle) done, next is step 2 (key into the lock).
 M4 done (27.12.2026): door, key, torch, sounds, greybox corridor.
 M3 done (17.12.2026).
 M3: M3.1 food pickup (05.12.2026) and M3.2 food
@@ -293,17 +293,29 @@ M3 cleanup pass done (17.12.2026).
   - A door opens only with key_in_hand and the same key_id.
   - Cell text: "No key", "Key", "Key (in hand)".
 - M5.1d key in the right hand + icon (the person reports on 02.01.2027 that
-  everything works; code not on GitHub yet, so not reviewed). The plan:
+  everything works; on GitHub, reviewed, commit "Key in the right hand"):
   - GameState: signal key_in_hand_changed(in_hand), key_in_hand has a setter.
   - player/character/erika.tscn: Skeleton3D > RightHand (BoneAttachment3D,
     bone mixamorig_RightHand) > HeldKey (MeshInstance3D, yellow box
-    0.14 x 0.02 x 0.04 at (0.06, 0.08, 0), held_key.gd).
+    0.14 x 0.02 x 0.04, held_key.gd). The position was adjusted in
+    player.tscn: about (0.033, 0.082, 0.036).
   - ui/key_icon/: KeyIcon (CanvasLayer, key_icon.gd) > Margin
     (MarginContainer, Mouse Filter Ignore) > IconLabel ("KEY"). In Main.
-  - Both scripts show or hide themselves on key_in_hand_changed.
+  - held_key.gd shows or hides the key on key_in_hand_changed.
+  - The key goes to the hand only after the player chooses it in the radial
+    menu (decided 02.01.2027).
+- M5.1e step 1, rattle (02.01.2027, works, on GitHub, reviewed, commit
+  "Use the key"):
+  - door.gd: _rattle() (Tween on rotation:y, +-1.5 degrees, 3 times, 0.28 s,
+    physics process). Called from _try_held_key() when the key is wrong or
+    not in hand. It does not restart while it is running.
+  - door.tscn: RattleSound (AudioStreamPlayer3D, audio/door_rattle.wav,
+    placeholder made by code).
+  - Key icon changed: key_icon.gd listens to held_key_changed. "KEY" fades in
+    at the center on pickup, stays 2 s, fades out (modulate.a on Margin).
 ## In progress
 
-- Nothing. Next: M5.1e, use the key.
+- M5.1e, use the key. Next: step 2, the key moves into the lock and turns.
 ## Known bugs
  
 - No floor outside the corridor doors yet (the rooms come in M5).
@@ -428,8 +440,10 @@ M3 cleanup pass done (17.12.2026).
   uses the autoload Sfx. A parent calls play() on its own child directly.
 - Movement speeds (27.12.2026): do not change them until the end of M6.
   If a speed changes, change the animation speed too.
-- Key in hand (M5.1d): the model and the icon listen to one signal. The icon
-  is needed because with a straight camera the hand is just below the screen.
+- Key feedback (02.01.2027, minimize hints): the "KEY" icon shows only for a
+  few seconds after a pickup. The key is in the hand only after choosing it in
+  the radial menu, which is also where the player checks what they carry.
+  With a straight camera the hand is just below the screen (accepted).
 ## Open questions
  
 1. Main menu / pause menu: decide in M8.
@@ -528,12 +542,16 @@ M3 cleanup pass done (17.12.2026).
       Which line does it? (Explained on 29.12.2026, not confirmed yet.)
   32. M5.1d: why does held_key.gd connect to a signal and not check
       key_in_hand in _process()?
+  33. M5.1e: in _rattle(), you change "for i in 3" to "for i in 1". How long
+      is the rattle now?
+- Used in M5.1e: Tween as a list of moves, for loop, "a and b" stops at a
+  false a (null check before is_running()). Explained on request.
 - Used in M5.1d: BoneAttachment3D (follows one bone), a 3D node in the world
   vs a CanvasLayer on the screen, two listeners on one signal.
 - Learning style: small interactive visuals and numeric examples help. If "I don't understand",
   give the big picture first (what and why), then ask which part is unclear.
 ## Next task
 
-M5.1e: use the key. The key moves into the lock and turns (scripted, no arm
-animation), a locked door rattles, matching signs on key and door (GDD 4.2).
-Before that: commit and push M5.1d.
+M5.1e step 2: the key moves into the lock and turns (scripted, no arm
+animation). Then the door unlocks (GDD 4.2).
+Step 3 after that: matching signs on keys and doors.

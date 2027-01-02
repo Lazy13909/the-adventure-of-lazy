@@ -1,7 +1,7 @@
 # Roadmap: The Adventure of Lazy
  
 **Updated:** 02.01.2027
-**Based on:** GDD 1.5 (Section 14, original week plan) and all decisions up to 20.11.2026.
+**Based on:** GDD 1.6 (Section 14, original week plan) and all decisions up to 20.11.2026.
 **Rule:** this file is the working plan. GDD Section 14 is only the first estimate. If they differ, this file wins.
  
 ## How we use this plan
@@ -140,12 +140,12 @@ Done 27.12.2026.
 **Depends on:** M2, M3, M4.
  
 **Tasks**
-- `[~]` **M5.1 Entry Hall and the new key system** (GDD 1.5, Section 4.2). The game starts in the corridor, all doors locked.
+- `[~]` **M5.1 Entry Hall and the new key system** (GDD 1.6, Section 4.2). The game starts in the corridor, all doors locked.
   - `[x]` **M5.1a Empty room** (`levels/entry_hall/`), placed in Main at (1.7, 0, -3). Done 28.12.2026.
   - `[x]` **M5.1b Carry the key.** Pickup saves the key id in `GameState.held_key`. LMB on the door with the same id unlocks it. Done 29.12.2026.
   - `[x]` **M5.1c Key cell** in the radial menu. Done 29.12.2026.
-  - `[x]` **M5.1d Key in the right hand** (BoneAttachment3D, bone mixamorig_RightHand) and a small icon, because the camera does not show the hand. Done 02.01.2027.
-  - `[ ]` **M5.1e Use the key.** The key moves into the lock and turns (scripted, no arm animation), rattle on a locked door, matching signs on key and door.
+  - `[x]` **M5.1d Key in the right hand** (BoneAttachment3D, bone mixamorig_RightHand) and a short "KEY" icon on pickup. Done 02.01.2027.
+  - `[~]` **M5.1e Use the key.** The key moves into the lock and turns (scripted, no arm animation), rattle on a locked door, matching signs on key and door. Step 1 (rattle) done 02.01.2027.
   - `[ ]` **M5.1f Fill the room.** Note #1 on a table, one food, the Kitchen key, one low obstacle with a jump zone, one-time Space hint. No fear damage.
 - `[ ]` **M5.2 Kitchen.** Window light, props, one food. Move `KitchenFearTrigger` into `kitchen.tscn`. One low obstacle (fallen chair) on the way to the padlock, with a jump zone.
 - `[ ]` **M5.3 Code puzzle.** Three digits: in the wall cabinet, behind the wall clock (lift the clock to see a hole in the wall; discard it or hang it back), and on the refrigerator. Digits are upside-down and out of order. Padlock UI for a 3-digit code.
